@@ -253,6 +253,18 @@ export const HOME_TESTIMONIALS = [
 
 export const BLOG_ARTICLES = [
   {
+    title: 'RDS Ladies Attend City Pride Magazine Awards Gala at The Proud Bird',
+    tag: 'Awards Gala',
+    img: '/gallery/rds-proud-bird-cover.jpg',
+    href: 'https://citypridemagazine.pixieset.com/rdsproudbird/',
+  },
+  {
+    title: 'RDS Diversion Graduation 2026: Celebrating Resilience and New Beginnings',
+    tag: 'Graduation',
+    img: '/gallery/rds-graduation-cover.jpg',
+    href: 'https://citypridemagazine.com/rds-diversion-graduation/',
+  },
+  {
     title: 'More Than a Makeover: A Reflection of the Woman Within',
     tag: 'Press',
     img: '/gallery/RDSMeeting23.jpg',
@@ -456,6 +468,18 @@ export const WAYS_WE_GATHER = [
 
 export const PAST_EVENTS = [
   {
+    title: 'City Pride Magazine Awards Gala at The Proud Bird',
+    date: 'August 2026',
+    tag: 'Awards Gala',
+    img: '/gallery/rds-proud-bird-cover.jpg',
+  },
+  {
+    title: 'RDS Diversion Program Graduation Ceremony',
+    date: 'April 2026',
+    tag: 'Graduation',
+    img: '/gallery/rds-graduation-cover.jpg',
+  },
+  {
     title: 'Human Trafficking Awareness Walk',
     date: 'January 2026',
     tag: 'Awareness',
@@ -606,6 +630,54 @@ export interface GalleryAlbum {
 
 export const GALLERY_ALBUMS: GalleryAlbum[] = [
   {
+    title: 'City Pride Magazine Awards Gala at The Proud Bird',
+    date: 'August 8, 2026',
+    description:
+      'City Pride Magazine extended a special invitation to the RDS ladies to attend its Awards Gala on Saturday, August 8, 2026, held at the historic Proud Bird restaurant in Los Angeles. The evening provided the ladies with a unique opportunity to experience an elegant awards celebration while also gaining behind-the-scenes exposure to the preparation, coordination, and atmosphere of a professional community event.',
+    cover: '/gallery/rds-proud-bird-cover.jpg',
+    images: [
+      { src: '/gallery/rds-proud-bird-cover.jpg', alt: 'RDS at The Proud Bird Awards Gala' },
+      { src: '/gallery/proud-bird-1.jpg', alt: 'RDS attendees celebrating at The Proud Bird' },
+      { src: '/gallery/proud-bird-2.jpg', alt: 'RDS ladies enjoying the awards gala atmosphere' },
+      { src: '/gallery/proud-bird-3.jpg', alt: 'Community networking and celebration' },
+      { src: '/gallery/proud-bird-4.jpg', alt: 'Proud Bird event presentation' },
+      { src: '/gallery/proud-bird-5.jpg', alt: 'Honoring community leaders and participants' },
+      { src: '/gallery/proud-bird-6.jpg', alt: 'RDS participants and mentors together' },
+      { src: '/gallery/proud-bird-7.jpg', alt: 'Awards ceremony recognition' },
+      { src: '/gallery/proud-bird-8.jpg', alt: 'Memorable moments from the gala' },
+    ],
+  },
+  {
+    title: 'RDS Diversion Program Graduation 2026',
+    date: 'April 24, 2026',
+    description:
+      'Restoration Diversion Services (RDS) proudly hosted its Diversion Program Graduation ceremony at The Secret Place Church in Compton. The celebration honored participants who completed a structured program focused on personal development, healing, accountability, and redirection, joined by Mayor Emma Sharif, community leaders, and loved ones.',
+    cover: '/gallery/rds-graduation-cover.jpg',
+    images: [
+      { src: '/gallery/rds-graduation-cover.jpg', alt: 'RDS Diversion Graduation 2026 group celebration' },
+      { src: '/gallery/graduation-1.jpg', alt: 'Graduates standing together in caps and gowns' },
+      { src: '/gallery/graduation-2.jpg', alt: 'Presentation of completion plaques' },
+      { src: '/gallery/graduation-3.jpg', alt: 'Mayor Emma Sharif addressing the graduates' },
+      { src: '/gallery/graduation-4.jpg', alt: 'Program Director Deatra Handy giving remarks' },
+      { src: '/gallery/graduation-6.jpg', alt: 'Celebration with family and loved ones' },
+      { src: '/gallery/graduation-7.jpg', alt: 'Spoken word performance and testimonies' },
+      { src: '/gallery/graduation-9.jpg', alt: 'Keynote address on transformation and hope' },
+      { src: '/gallery/graduation-10.jpg', alt: 'Graduates holding flowers and awards' },
+      { src: '/gallery/graduation-11.jpg', alt: 'Emotional moments of achievement' },
+      { src: '/gallery/graduation-12.jpg', alt: 'RDS team and mentors honoring graduates' },
+      { src: '/gallery/graduation-13.jpg', alt: 'Community supporters cheering for the class' },
+      { src: '/gallery/graduation-15.jpg', alt: 'Graduates receiving their commemorative plaques' },
+      { src: '/gallery/graduation-16.jpg', alt: 'A proud milestone on the journey to independence' },
+      { src: '/gallery/graduation-17.jpg', alt: 'Pastor Oliver Buie and Abel Prudhomme leading prayer' },
+      { src: '/gallery/graduation-18.jpg', alt: 'Joy and celebration at The Secret Place Church' },
+      { src: '/gallery/graduation-20.jpg', alt: 'Empowerment, sisterhood, and new beginnings' },
+      { src: '/gallery/graduation-21.jpg', alt: 'Stepping forward into a bright future' },
+      { src: '/gallery/graduation-22.jpg', alt: 'Smiles, flowers, and community pride' },
+      { src: '/gallery/graduation-23.jpg', alt: 'Celebrating perseverance and accountability' },
+      { src: '/gallery/graduation-24.jpg', alt: 'RDS leadership standing with the graduating class' },
+    ],
+  },
+  {
     title: 'Compton Human Trafficking Task Force Meeting',
     date: 'July 23, 2026',
     description: 'The CHTTF convened bringing together survivors, community organizations, service providers, law enforcement, advocates, and partners committed to preventing human trafficking and supporting survivors. Sponsored by RDS.',
@@ -753,13 +825,31 @@ export const FUND_ALLOCATION = [
 
 export const NEWS_ARTICLES = [
   {
+    title: 'City Pride Magazine Invites RDS Ladies to Awards Gala at The Proud Bird',
+    tag: 'Awards Gala',
+    date: 'August 2026',
+    img: '/gallery/rds-proud-bird-cover.jpg',
+    href: 'https://citypridemagazine.pixieset.com/rdsproudbird/',
+    summary:
+      'City Pride Magazine extended a special invitation to the RDS ladies to attend its Awards Gala on Saturday, August 8, 2026, held at the historic Proud Bird restaurant in Los Angeles. The evening provided the ladies with a unique opportunity to experience an elegant awards celebration while also gaining behind-the-scenes exposure to the preparation, coordination, and atmosphere of a professional community event. Being at The Proud Bird, a landmark known for its rich aviation history, added another meaningful dimension to the experience. The RDS ladies were able to enjoy a new environment, connect with members of the community, observe event operations, and experience an uplifting evening centered on recognition, achievement, and celebration.',
+    featured: true,
+  },
+  {
+    title: 'RDS Diversion Graduation 2026: Celebrating Resilience and New Beginnings',
+    tag: 'Graduation',
+    date: 'April 2026',
+    img: '/gallery/rds-graduation-cover.jpg',
+    href: 'https://citypridemagazine.com/rds-diversion-graduation/',
+    summary:
+      'On Friday, April 24th, Restoration Diversion Services proudly hosted its Diversion Program Graduation ceremony at The Secret Place Church in Compton. Joined by Mayor Emma Sharif, community leaders, and loved ones, graduates were honored with plaques, heartfelt testimonies, and personal bios highlighting their resilience, growth, and commitment to a renewed path forward.',
+  },
+  {
     title: 'More Than a Makeover: A Reflection of the Woman Within',
     tag: 'Press Feature',
     date: 'June 2026',
     img: '/gallery/RDSMeeting23.jpg',
     href: 'https://citypridemagazine.com/more-than-a-makeover-a-reflection-of-the-woman-within/',
     summary: 'CityPride Magazine spotlights the transformative power of self-care and identity at the RDS Drop-In Center — where a makeover can become the first step toward reclaiming who you are.',
-    featured: true,
   },
   {
     title: 'CHTTF Convenes: Recognize, Respond, Restore',
