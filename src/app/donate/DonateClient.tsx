@@ -75,17 +75,16 @@ export function DonateClient() {
             onClick={() => openDonateModal()}
             className="rounded-full bg-clay-500 hover:bg-clay-600 text-white font-semibold px-10 py-4 text-base transition-colors shadow-lg cursor-pointer"
           >
-            Give a Custom Amount
+            Make a Donation or Pledge
           </button>
-          <p className="text-xs text-forest-900/50 mt-3">
-            Or donate directly via{' '}
-            <a
-              href="https://www.paypal.com"
-              target="_blank"
-              rel="noreferrer"
-              className="underline hover:text-forest-950 transition-colors"
-            >
-              PayPal
+          <p className="text-xs text-forest-900/60 mt-3">
+            To coordinate a direct gift, wire transfer, or in-kind support, call us at{' '}
+            <a href="tel:3106174079" className="font-semibold text-leaf-600 underline">
+              (310) 617-4079
+            </a>{' '}
+            or email{' '}
+            <a href="mailto:Dropin@restorationdiversion.org" className="font-semibold text-leaf-600 underline">
+              Dropin@restorationdiversion.org
             </a>
           </p>
         </div>
@@ -270,7 +269,7 @@ export function DonateClient() {
               </div>
               <div className="flex items-start gap-3">
                 <span className="h-2 w-2 rounded-full bg-leaf-600 mt-1.5 flex-shrink-0" />
-                <span><strong className="text-forest-950">Phone:</strong> (310) 639-1695</span>
+                <span><strong className="text-forest-950">Phone:</strong> (310) 617-4079</span>
               </div>
               <div className="flex items-start gap-3">
                 <span className="h-2 w-2 rounded-full bg-leaf-600 mt-1.5 flex-shrink-0" />

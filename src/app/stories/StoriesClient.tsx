@@ -96,78 +96,47 @@ export function StoriesClient() {
             <div>
               <button
                 type="button"
-                onClick={() =>
-                  openStoryModal({
-                    id: 'Program Graduate',
-                    theme: "A Survivor's Journey: From the Blade to Freedom",
-                    quote: FEATURED_STORY.quote,
-                    text: FEATURED_STORY.text,
-                    img: FEATURED_STORY.img,
-                  })
-                }
+                onClick={() => openContactModal('Survivor Supportive Services')}
                 className="text-sm font-semibold text-leaf-600 hover:text-forest-950 inline-flex items-center gap-1 cursor-pointer"
               >
-                Read Full Reflection →
+                Connect With an Advocate <ArrowRightIcon className="h-4 w-4" />
               </button>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 4. More Voices */}
+      {/* 4. Voices of the Sisterhood */}
       <section className="bg-sand-100 py-20">
-        <div className="mx-auto max-w-6xl px-5 sm:px-8">
-          <div className="text-center max-w-2xl mx-auto mb-14" data-reveal="true">
-            <p className="uppercase tracking-[0.2em] text-leaf-600 text-xs font-semibold mb-4">
-              More Voices
+        <div className="mx-auto max-w-4xl px-5 sm:px-8">
+          <div className="bg-white rounded-3xl p-10 sm:p-14 shadow-sm border border-forest-950/10 text-center" data-reveal="true">
+            <div className="h-16 w-16 mx-auto rounded-2xl bg-leaf-600/10 text-leaf-600 flex items-center justify-center mb-6">
+              <DynamicIcon name="heartShield" className="h-8 w-8" />
+            </div>
+            <p className="uppercase tracking-[0.2em] text-leaf-600 text-xs font-semibold mb-3">
+              Sisterhood Voices
             </p>
-            <h2 className="font-display text-3xl sm:text-4xl text-forest-950">
-              Journeys in their own words
+            <h2 className="font-display text-3xl sm:text-4xl text-forest-950 mb-4">
+              Honoring Every Survivor&apos;s Journey
             </h2>
-            <p className="text-sm text-forest-900/60 mt-2">Click any story to open the reflection reader</p>
-          </div>
-          <div className="grid md:grid-cols-2 gap-6">
-            {SURVIVOR_STORIES.map((story, idx) => (
-              <div
-                key={story.id}
-                data-reveal={String((idx % 2) + 1)}
-                onClick={() => openStoryModal(story)}
-                className="bg-white rounded-3xl p-7 sm:p-8 shadow-sm hover:shadow-xl transition-all border-t-4 border-leaf-600 cursor-pointer group flex flex-col justify-between"
+            <p className="text-forest-900/80 leading-relaxed max-w-2xl mx-auto mb-8 text-base">
+              At Restoration Diversion Services, our participants&apos; personal stories and privacy are held with absolute reverence, safety, and trauma-informed care. Authentic reflections and testimonies approved by participants and Sisterhood graduates will be published here with their full consent.
+            </p>
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+              <a
+                href="tel:3106174079"
+                className="rounded-full bg-leaf-600 hover:bg-leaf-700 text-white font-semibold px-8 py-3.5 text-sm transition-all shadow-md inline-flex items-center gap-2"
               >
-                <div>
-                  <div className="flex items-center gap-4 mb-5">
-                    <div className="h-14 w-14 rounded-full overflow-hidden ring-2 ring-leaf-600/20 flex-shrink-0">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
-                        src={story.img}
-                        alt=""
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                      />
-                    </div>
-                    <div>
-                      <p className="font-display text-lg text-forest-950 leading-none">
-                        {story.theme}
-                      </p>
-                      <span className="text-xs uppercase tracking-wider text-leaf-600 font-semibold">
-                        Survivor · {story.id}
-                      </span>
-                    </div>
-                    <span className="ml-auto h-10 w-10 rounded-xl bg-leaf-600/10 text-leaf-600 flex items-center justify-center flex-shrink-0">
-                      <DynamicIcon name={story.icon} className="h-5 w-5" />
-                    </span>
-                  </div>
-                  <p className="font-display text-lg text-forest-950 leading-snug italic mb-3">
-                    &ldquo;{story.quote}&rdquo;
-                  </p>
-                  <p className="text-sm text-forest-900/75 leading-relaxed line-clamp-3 mb-4">
-                    {story.text}
-                  </p>
-                </div>
-                <span className="text-xs font-bold text-leaf-600 group-hover:text-forest-950 transition-colors inline-flex items-center gap-1">
-                  Read Full Reflection →
-                </span>
-              </div>
-            ))}
+                24/7 Helpline: (310) 617-4079
+              </a>
+              <button
+                type="button"
+                onClick={() => openContactModal('Supportive Services')}
+                className="rounded-full border border-forest-950/15 hover:border-forest-950 text-forest-950 font-semibold px-8 py-3.5 text-sm transition-colors cursor-pointer"
+              >
+                Connect With Our Team
+              </button>
+            </div>
           </div>
         </div>
       </section>

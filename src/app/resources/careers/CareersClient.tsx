@@ -17,7 +17,7 @@ export function CareersClient() {
         eyebrow="Careers & Opportunities"
         title="Work that matters every single day"
         text="Join a team where your skills, empathy, and commitment make a direct impact on the lives of survivors of human trafficking in Compton."
-        img="/images/hero-careers.jpg"
+        img="/gallery/graduation-12.jpg"
       />
 
       {/* 2. Why Work at RDS */}

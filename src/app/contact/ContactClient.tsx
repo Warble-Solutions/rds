@@ -17,11 +17,11 @@ const CONTACT_FAQS = [
   },
   {
     q: 'What should I do if I am in immediate danger after hours?',
-    a: 'Call our 24/7 confidential helpline at (310) 639-1695 right away. If you are in immediate life-threatening physical danger, call 911 or visit the nearest safe public facility.',
+    a: 'Call our 24/7 confidential helpline at (310) 617-4079 right away. If you are in immediate life-threatening physical danger, call 911 or visit the nearest safe public facility.',
   },
   {
     q: 'How can service providers, attorneys, or courts refer a participant?',
-    a: 'Agencies and legal advocates can connect with our Program Directors by calling (310) 639-1695 or emailing Dropin@restorationdiversion.org for court-mandated diversion or voluntary supportive intake.',
+    a: 'Agencies and legal advocates can connect with our Program Directors by calling (310) 617-4079 or emailing Dropin@restorationdiversion.org for court-mandated diversion or voluntary supportive intake.',
   },
 ];
 
@@ -70,11 +70,11 @@ export function ContactClient() {
           </div>
           <div className="flex flex-wrap items-center gap-3">
             <a
-              href="tel:3106391695"
+              href="tel:3106174079"
               className="inline-flex items-center gap-2 rounded-full bg-white hover:bg-sand-100 text-forest-950 font-bold px-7 py-3 transition-colors text-base shadow-lg"
             >
               <PhoneIcon className="h-5 w-5 text-clay-600" />
-              (310) 639-1695
+              (310) 617-4079
             </a>
             <span className="text-xs text-white/80 hidden lg:inline">
               Free · Confidential · 24/7
@@ -101,10 +101,10 @@ export function ContactClient() {
               Immediate crisis response, confidential shelter navigation, and emergency support.
             </p>
             <a
-              href="tel:3106391695"
+              href="tel:3106174079"
               className="font-display text-xl font-bold text-forest-950 hover:text-leaf-600 transition-colors block"
             >
-              (310) 639-1695
+              (310) 617-4079
             </a>
             <span className="text-xs text-forest-900/50 mt-1 block">
               Toll-free confidential response
@@ -255,7 +255,7 @@ export function ContactClient() {
                   Thank you, <strong>{formData.name || 'Friend'}</strong>. Your message regarding <em>{formData.topic}</em> has been safely received. An RDS advocate will reach out via your preferred method ({formData.contactMethod}).
                 </p>
                 <div className="bg-sand-100 rounded-2xl p-5 text-xs text-forest-900/80 text-left w-full max-w-md mb-6 space-y-1.5 border border-forest-950/5">
-                  <p><strong>Immediate emergency:</strong> Call our 24/7 hotline at (310) 639-1695</p>
+                  <p><strong>Immediate emergency:</strong> Call our 24/7 hotline at (310) 617-4079</p>
                   <p><strong>In Person:</strong> 208 N. Long Beach Blvd, Compton, CA 90221</p>
                   <p><strong>Drop-In Hours:</strong> Monday – Friday, 9:00 AM – 5:00 PM</p>
                 </div>
@@ -458,7 +458,7 @@ export function ContactClient() {
                   <PinIcon className="h-4 w-4" /> Open in Google Maps ↗
                 </a>
                 <a
-                  href="tel:3106391695"
+                  href="tel:3106174079"
                   className="inline-flex items-center gap-2 rounded-full border border-forest-950/20 hover:bg-sand-50 text-forest-950 text-xs font-semibold px-6 py-3 transition-colors"
                 >
                   <PhoneIcon className="h-4 w-4" /> Call for Directions

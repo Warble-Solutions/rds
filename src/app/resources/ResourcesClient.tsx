@@ -17,7 +17,7 @@ export function ResourcesClient() {
         eyebrow="Resources & Community"
         title="Everything you need in one place"
         text="From our leadership team and career opportunities to the latest news and community resources — find what you are looking for."
-        img="/images/hero-resources.jpg"
+        img="/gallery/rds-proud-bird-4.jpg"
       />
 
       {/* 2. Hub Cards */}
@@ -73,10 +73,10 @@ export function ResourcesClient() {
               </div>
               <h3 className="font-display text-lg text-forest-950 mb-2">24/7 Crisis Line</h3>
               <a
-                href="tel:3106391695"
+                href="tel:3106174079"
                 className="font-display text-xl font-bold text-forest-950 hover:text-leaf-600 transition-colors block mb-1"
               >
-                (310) 639-1695
+                (310) 617-4079
               </a>
               <p className="text-xs text-forest-900/50">Free · Confidential · Always available</p>
             </div>

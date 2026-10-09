@@ -137,7 +137,7 @@ export function Footer() {
             </li>
             <li className="flex items-start gap-2.5">
               <PhoneIcon className="h-4 w-4 mt-0.5 text-olive-400 flex-shrink-0" />
-              <span>(310) 639-1695 · 24/7 confidential</span>
+              <span>(310) 617-4079 · 24/7 confidential</span>
             </li>
           </ul>
         </div>

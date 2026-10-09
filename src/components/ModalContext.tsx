@@ -311,13 +311,15 @@ function DonateModalComponent({
   defaultAmount: number;
   onClose: () => void;
 }) {
+  const [activeTab, setActiveTab] = useState<'check' | 'direct' | 'inkind'>('direct');
   const [amount, setAmount] = useState<number>(defaultAmount);
   const [customAmount, setCustomAmount] = useState<string>('');
   const [frequency, setFrequency] = useState<'one-time' | 'monthly'>('one-time');
-  const [fund, setFund] = useState<string>('Where Needed Most');
-  const [step, setStep] = useState<'select' | 'details' | 'success'>('select');
   const [donorName, setDonorName] = useState('');
   const [donorEmail, setDonorEmail] = useState('');
+  const [donorPhone, setDonorPhone] = useState('');
+  const [donorNote, setDonorNote] = useState('');
+  const [submitted, setSubmitted] = useState(false);
 
   const tiers = [
     { value: 25, impact: 'Provides meals, hygiene essentials, and rest for a drop-in guest.' },
@@ -328,227 +330,252 @@ function DonateModalComponent({
 
   const selectedValue = customAmount ? parseFloat(customAmount) || 0 : amount;
 
-  const handleComplete = (e: React.FormEvent) => {
+  const handleSubmitPledge = (e: React.FormEvent) => {
     e.preventDefault();
-    setStep('success');
+    setSubmitted(true);
   };
 
   return (
-    <ModalShell onClose={onClose} maxWidth="max-w-xl">
-      {step === 'select' && (
-        <div className="p-6 sm:p-8">
-          <div className="flex items-center gap-3 mb-2">
-            <span className="h-10 w-10 rounded-xl bg-leaf-600/10 text-leaf-600 flex items-center justify-center font-bold text-lg">
-              $
-            </span>
-            <div>
-              <h3 className="font-display text-2xl text-forest-950">Support Restoration Diversion</h3>
-              <p className="text-xs text-forest-900/60">501(c)(3) Nonprofit · All gifts are tax-deductible</p>
+    <ModalShell onClose={onClose} maxWidth="max-w-2xl">
+      <div className="p-6 sm:p-8">
+        {/* Header */}
+        <div className="flex items-center gap-3 mb-4">
+          <span className="h-10 w-10 rounded-xl bg-leaf-600/10 text-leaf-600 flex items-center justify-center font-bold text-lg">
+            $
+          </span>
+          <div>
+            <h3 className="font-display text-2xl text-forest-950">Support Restoration Diversion</h3>
+            <p className="text-xs text-forest-900/60">501(c)(3) Nonprofit Organization · Tax-Deductible</p>
+          </div>
+        </div>
+
+        {/* Tab Navigation */}
+        <div className="flex bg-sand-100 p-1 rounded-2xl mb-6 text-xs sm:text-sm font-semibold">
+          <button
+            type="button"
+            onClick={() => setActiveTab('direct')}
+            className={`flex-1 py-2.5 rounded-xl transition-all ${
+              activeTab === 'direct'
+                ? 'bg-white shadow text-forest-950 font-bold'
+                : 'text-forest-900/70 hover:text-forest-950'
+            }`}
+          >
+            Direct Gift &amp; Pledge
+          </button>
+          <button
+            type="button"
+            onClick={() => setActiveTab('check')}
+            className={`flex-1 py-2.5 rounded-xl transition-all ${
+              activeTab === 'check'
+                ? 'bg-white shadow text-forest-950 font-bold'
+                : 'text-forest-900/70 hover:text-forest-950'
+            }`}
+          >
+            Mail / Check
+          </button>
+          <button
+            type="button"
+            onClick={() => setActiveTab('inkind')}
+            className={`flex-1 py-2.5 rounded-xl transition-all ${
+              activeTab === 'inkind'
+                ? 'bg-white shadow text-forest-950 font-bold'
+                : 'text-forest-900/70 hover:text-forest-950'
+            }`}
+          >
+            In-Kind Support
+          </button>
+        </div>
+
+        {/* TAB 1: Direct Gift / Pledge */}
+        {activeTab === 'direct' && (
+          <div>
+            {!submitted ? (
+              <form onSubmit={handleSubmitPledge} className="space-y-5">
+                <div className="bg-sand-50 rounded-2xl p-4 border border-forest-950/10 text-xs text-forest-900/80 leading-relaxed">
+                  <p className="font-bold text-forest-950 mb-1">Online Gateway Confirmation Notice:</p>
+                  <p>
+                    RDS is currently confirming official merchant platform links (e.g. PayPal Giving Fund &amp; Donorbox). You can submit your pledge below or reach our team directly at <strong className="text-leaf-600">(310) 617-4079</strong> to complete your tax-deductible gift immediately.
+                  </p>
+                </div>
+
+                {/* Preset Buttons */}
+                <div>
+                  <label className="block text-xs font-semibold uppercase tracking-wider text-forest-900/70 mb-2">
+                    Select Contribution Level
+                  </label>
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                    {tiers.map((t) => (
+                      <button
+                        key={t.value}
+                        type="button"
+                        onClick={() => {
+                          setAmount(t.value);
+                          setCustomAmount('');
+                        }}
+                        className={`py-3 px-2 rounded-xl text-center font-bold transition-all border ${
+                          amount === t.value && !customAmount
+                            ? 'bg-leaf-600 text-white border-leaf-600 shadow-md'
+                            : 'bg-sand-50 hover:bg-sand-100 text-forest-950 border-forest-950/10'
+                        }`}
+                      >
+                        <div className="text-lg">${t.value}</div>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Custom Amount & Frequency */}
+                <div className="grid sm:grid-cols-2 gap-3">
+                  <div className="relative">
+                    <span className="absolute left-4 top-1/2 -translate-y-1/2 text-forest-900/50 font-bold">$</span>
+                    <input
+                      type="number"
+                      min="5"
+                      placeholder="Custom amount"
+                      value={customAmount}
+                      onChange={(e) => setCustomAmount(e.target.value)}
+                      className="w-full pl-8 pr-4 py-2.5 rounded-xl border border-forest-950/15 focus:border-leaf-600 outline-none text-sm"
+                    />
+                  </div>
+                  <select
+                    value={frequency}
+                    onChange={(e) => setFrequency(e.target.value as 'one-time' | 'monthly')}
+                    className="w-full px-4 py-2.5 rounded-xl border border-forest-950/15 text-sm bg-white text-forest-950 outline-none focus:border-leaf-600"
+                  >
+                    <option value="one-time">One-Time Contribution</option>
+                    <option value="monthly">Monthly Sustainer</option>
+                  </select>
+                </div>
+
+                {/* Contact Fields */}
+                <div className="grid sm:grid-cols-2 gap-3">
+                  <input
+                    type="text"
+                    required
+                    placeholder="Your Name *"
+                    value={donorName}
+                    onChange={(e) => setDonorName(e.target.value)}
+                    className="w-full px-4 py-2.5 rounded-xl border border-forest-950/15 text-sm outline-none focus:border-leaf-600"
+                  />
+                  <input
+                    type="email"
+                    required
+                    placeholder="Your Email *"
+                    value={donorEmail}
+                    onChange={(e) => setDonorEmail(e.target.value)}
+                    className="w-full px-4 py-2.5 rounded-xl border border-forest-950/15 text-sm outline-none focus:border-leaf-600"
+                  />
+                </div>
+
+                <div className="grid sm:grid-cols-2 gap-3">
+                  <input
+                    type="tel"
+                    placeholder="Phone (Optional)"
+                    value={donorPhone}
+                    onChange={(e) => setDonorPhone(e.target.value)}
+                    className="w-full px-4 py-2.5 rounded-xl border border-forest-950/15 text-sm outline-none focus:border-leaf-600"
+                  />
+                  <input
+                    type="text"
+                    placeholder="Notes (e.g., in honor of, program preference)"
+                    value={donorNote}
+                    onChange={(e) => setDonorNote(e.target.value)}
+                    className="w-full px-4 py-2.5 rounded-xl border border-forest-950/15 text-sm outline-none focus:border-leaf-600"
+                  />
+                </div>
+
+                <button
+                  type="submit"
+                  className="w-full py-3.5 rounded-full bg-clay-500 hover:bg-clay-600 text-white font-semibold transition-colors shadow-md cursor-pointer"
+                >
+                  Submit Pledge of ${selectedValue || 50} {frequency === 'monthly' ? '/ month' : ''}
+                </button>
+              </form>
+            ) : (
+              <div className="py-6 text-center space-y-4">
+                <div className="h-14 w-14 rounded-full bg-leaf-600/10 text-leaf-600 mx-auto flex items-center justify-center font-bold text-2xl">
+                  ✓
+                </div>
+                <h4 className="font-display text-2xl text-forest-950">Thank You, {donorName}!</h4>
+                <p className="text-sm text-forest-900/80 max-w-md mx-auto leading-relaxed">
+                  Your pledge of <strong className="text-leaf-600">${selectedValue}</strong> has been received. Our leadership team will connect with you at <strong>{donorEmail}</strong> to finalize processing and provide your tax-deduction receipt.
+                </p>
+                <div className="bg-sand-100 rounded-2xl p-4 text-xs text-forest-900/70 max-w-sm mx-auto text-left space-y-1">
+                  <p><strong>Direct Helpline:</strong> (310) 617-4079</p>
+                  <p><strong>Email:</strong> Dropin@restorationdiversion.org</p>
+                </div>
+                <button
+                  type="button"
+                  onClick={onClose}
+                  className="rounded-full bg-forest-950 hover:bg-forest-900 text-white font-semibold px-8 py-2.5 text-sm transition-colors cursor-pointer"
+                >
+                  Close
+                </button>
+              </div>
+            )}
+          </div>
+        )}
+
+        {/* TAB 2: Mail / Check */}
+        {activeTab === 'check' && (
+          <div className="space-y-5">
+            <div className="bg-sand-50 rounded-2xl p-6 border border-forest-950/10 space-y-3">
+              <h4 className="font-display text-lg text-forest-950">Make Checks Payable To:</h4>
+              <p className="font-bold text-leaf-600 text-base">Restoration Diversion Services</p>
+              <div className="border-t border-forest-950/10 pt-3 text-sm text-forest-900/80 space-y-1">
+                <p className="font-semibold text-forest-950">Mailing Address:</p>
+                <p>Restoration Diversion Services</p>
+                <p>208 N. Long Beach Blvd</p>
+                <p>Compton, CA 90221</p>
+              </div>
+              <p className="text-xs text-forest-900/60 pt-2 border-t border-forest-950/10">
+                Please include a return address or email address on your check memo so we can send your official 501(c)(3) tax acknowledgment letter.
+              </p>
+            </div>
+            <div className="flex justify-between items-center bg-sand-100 p-4 rounded-xl text-xs text-forest-900/80">
+              <span>Questions regarding check donations?</span>
+              <a href="tel:3106174079" className="font-bold text-leaf-600 underline">
+                Call (310) 617-4079
+              </a>
             </div>
           </div>
+        )}
 
-          {/* Frequency Toggle */}
-          <div className="flex bg-sand-100 p-1 rounded-xl my-5 text-sm font-semibold">
-            <button
-              type="button"
-              onClick={() => setFrequency('one-time')}
-              className={`flex-1 py-2 rounded-lg transition-all ${
-                frequency === 'one-time' ? 'bg-white shadow text-forest-950' : 'text-forest-900/70 hover:text-forest-950'
-              }`}
-            >
-              One-Time Gift
-            </button>
-            <button
-              type="button"
-              onClick={() => setFrequency('monthly')}
-              className={`flex-1 py-2 rounded-lg transition-all ${
-                frequency === 'monthly' ? 'bg-white shadow text-leaf-600' : 'text-forest-900/70 hover:text-forest-950'
-              }`}
-            >
-              Monthly Sustainer ♥
-            </button>
-          </div>
-
-          {/* Preset Buttons */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mb-4">
-            {tiers.map((t) => (
-              <button
-                key={t.value}
-                type="button"
-                onClick={() => {
-                  setAmount(t.value);
-                  setCustomAmount('');
-                }}
-                className={`py-3 px-2 rounded-xl text-center font-bold transition-all border ${
-                  amount === t.value && !customAmount
-                    ? 'bg-leaf-600 text-white border-leaf-600 shadow-md scale-102'
-                    : 'bg-sand-50 hover:bg-sand-100 text-forest-950 border-forest-950/10'
-                }`}
-              >
-                <div className="text-lg">${t.value}</div>
-              </button>
-            ))}
-          </div>
-
-          {/* Custom Amount */}
-          <div className="mb-5">
-            <div className="relative">
-              <span className="absolute left-4 top-1/2 -translate-y-1/2 text-forest-900/50 font-bold">$</span>
-              <input
-                type="number"
-                min="5"
-                placeholder="Or enter custom amount"
-                value={customAmount}
-                onChange={(e) => {
-                  setCustomAmount(e.target.value);
-                }}
-                className="w-full pl-8 pr-4 py-3 rounded-xl border border-forest-950/15 focus:border-leaf-600 outline-none text-sm"
-              />
-            </div>
-          </div>
-
-          {/* Impact Banner */}
-          <div className="bg-sand-100/70 rounded-2xl p-4 mb-5 border border-forest-950/5">
-            <p className="text-xs font-bold text-leaf-600 uppercase tracking-wider mb-1">Your Impact</p>
-            <p className="text-sm text-forest-950/85">
-              {tiers.find((t) => t.value === selectedValue)?.impact ||
-                `Your gift of $${selectedValue || 0} provides immediate safety, sustenance, and hope for survivors in Compton.`}
+        {/* TAB 3: In-Kind Support */}
+        {activeTab === 'inkind' && (
+          <div className="space-y-4">
+            <p className="text-sm text-forest-900/80 leading-relaxed">
+              We welcome high-need physical supplies for women arriving at our Drop-In Center:
             </p>
-          </div>
-
-          {/* Fund Designation */}
-          <div className="mb-6">
-            <label className="block text-xs font-semibold uppercase tracking-wider text-forest-900/70 mb-1.5">
-              Direct My Gift To
-            </label>
-            <select
-              value={fund}
-              onChange={(e) => setFund(e.target.value)}
-              className="w-full px-4 py-2.5 rounded-xl border border-forest-950/15 text-sm bg-white text-forest-950 outline-none focus:border-leaf-600"
-            >
-              <option value="Where Needed Most">Where Needed Most (Greatest Impact)</option>
-              <option value="Drop-In Center Essentials">Drop-In Center Meals & Care Kits</option>
-              <option value="Emergency Housing & Lodging">Emergency Hotel & Housing Relocation</option>
-              <option value="Survivor Education & Career Fund">Compton College & Job Pathways</option>
-            </select>
-          </div>
-
-          {/* Actions */}
-          <div className="space-y-3">
-            <button
-              type="button"
-              onClick={() => setStep('details')}
-              className="w-full py-3.5 rounded-full bg-clay-500 hover:bg-clay-600 text-white font-semibold transition-colors shadow-md"
-            >
-              Continue to Give ${selectedValue || 50}
-            </button>
-            <a
-              href="https://www.paypal.com"
-              target="_blank"
-              rel="noreferrer"
-              className="block w-full py-3 rounded-full border border-forest-950/15 hover:bg-sand-50 text-center font-semibold text-sm text-forest-950 transition-colors"
-            >
-              Or Donate Directly with PayPal
-            </a>
-          </div>
-        </div>
-      )}
-
-      {step === 'details' && (
-        <form onSubmit={handleComplete} className="p-6 sm:p-8">
-          <button
-            type="button"
-            onClick={() => setStep('select')}
-            className="text-xs font-semibold text-leaf-600 hover:underline mb-4 inline-flex items-center gap-1"
-          >
-            ← Change amount (${selectedValue} {frequency})
-          </button>
-          <h3 className="font-display text-2xl text-forest-950 mb-1">Donor Details</h3>
-          <p className="text-sm text-forest-900/70 mb-5">
-            Your receipt and tax acknowledgment letter will be sent here.
-          </p>
-
-          <div className="space-y-4 mb-6">
-            <div>
-              <label className="block text-xs font-semibold text-forest-950 mb-1">Full Name</label>
-              <input
-                type="text"
-                required
-                value={donorName}
-                onChange={(e) => setDonorName(e.target.value)}
-                placeholder="e.g. Jane Smith"
-                className="w-full px-4 py-2.5 rounded-xl border border-forest-950/15 text-sm outline-none focus:border-leaf-600"
-              />
-            </div>
-            <div>
-              <label className="block text-xs font-semibold text-forest-950 mb-1">Email Address</label>
-              <input
-                type="email"
-                required
-                value={donorEmail}
-                onChange={(e) => setDonorEmail(e.target.value)}
-                placeholder="jane@example.com"
-                className="w-full px-4 py-2.5 rounded-xl border border-forest-950/15 text-sm outline-none focus:border-leaf-600"
-              />
-            </div>
-            <div className="grid grid-cols-2 gap-3">
-              <div>
-                <label className="block text-xs font-semibold text-forest-950 mb-1">Card Number</label>
-                <input
-                  type="text"
-                  placeholder="•••• •••• •••• ••••"
-                  defaultValue="4242 •••• •••• 4242"
-                  className="w-full px-4 py-2.5 rounded-xl border border-forest-950/15 text-sm outline-none focus:border-leaf-600 bg-sand-50/50"
-                />
+            <div className="grid sm:grid-cols-2 gap-3 text-xs text-forest-900/85">
+              <div className="bg-sand-50 p-4 rounded-xl border border-forest-950/10">
+                <strong className="block text-forest-950 text-sm mb-1">Hygiene &amp; Care Essentials</strong>
+                <p>Unopened toiletries, sanitary products, hair care, toothbrushes, body wash, and lotions.</p>
               </div>
-              <div>
-                <label className="block text-xs font-semibold text-forest-950 mb-1">Exp / CVC</label>
-                <input
-                  type="text"
-                  placeholder="MM/YY  CVC"
-                  defaultValue="12/28  888"
-                  className="w-full px-4 py-2.5 rounded-xl border border-forest-950/15 text-sm outline-none focus:border-leaf-600 bg-sand-50/50"
-                />
+              <div className="bg-sand-50 p-4 rounded-xl border border-forest-950/10">
+                <strong className="block text-forest-950 text-sm mb-1">Clothing &amp; Footwear</strong>
+                <p>New or gently used women&apos;s casual wear, clean underwear/socks (new only), jackets, and flat shoes.</p>
+              </div>
+              <div className="bg-sand-50 p-4 rounded-xl border border-forest-950/10">
+                <strong className="block text-forest-950 text-sm mb-1">Transit &amp; Food Cards</strong>
+                <p>TAP transit cards, grocery gift cards (Ralphs, Food 4 Less, Target), and meal vouchers.</p>
+              </div>
+              <div className="bg-sand-50 p-4 rounded-xl border border-forest-950/10">
+                <strong className="block text-forest-950 text-sm mb-1">Drop-Off Location</strong>
+                <p>208 N. Long Beach Blvd, Compton, CA 90221<br />Monday – Friday: 9:00 AM – 5:00 PM</p>
               </div>
             </div>
+            <div className="pt-2">
+              <a
+                href="mailto:Dropin@restorationdiversion.org?subject=In-Kind%20Donation%20Inquiry"
+                className="block w-full py-3 rounded-full bg-forest-950 hover:bg-forest-900 text-white font-semibold text-center text-sm transition-colors cursor-pointer"
+              >
+                Email Drop-In Center to Arrange Delivery
+              </a>
+            </div>
           </div>
-
-          <button
-            type="submit"
-            className="w-full py-3.5 rounded-full bg-clay-500 hover:bg-clay-600 text-white font-semibold transition-colors shadow-md"
-          >
-            Confirm ${selectedValue} {frequency === 'monthly' ? '/ month' : 'Gift'}
-          </button>
-        </form>
-      )}
-
-      {step === 'success' && (
-        <div className="p-8 sm:p-10 text-center">
-          <div className="h-16 w-16 rounded-full bg-leaf-600/10 text-leaf-600 mx-auto flex items-center justify-center mb-4">
-            <svg className="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
-              <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
-            </svg>
-          </div>
-          <h3 className="font-display text-2xl text-forest-950 mb-2">Thank You, {donorName || 'Generous Donor'}!</h3>
-          <p className="text-sm text-forest-900/80 leading-relaxed max-w-md mx-auto mb-6">
-            Your gift of <strong className="text-leaf-600">${selectedValue}</strong> designated to{' '}
-            <strong>{fund}</strong> will make a direct difference in the lives of survivors walking through our doors on Long Beach Boulevard.
-          </p>
-          <div className="bg-sand-100 rounded-2xl p-4 text-xs text-forest-900/70 max-w-md mx-auto mb-6 text-left space-y-1">
-            <p><strong>Receipt sent to:</strong> {donorEmail || 'your email'}</p>
-            <p><strong>Organization:</strong> Restoration Diversion Services (RDS)</p>
-            <p><strong>Location:</strong> 208 N. Long Beach Blvd, Compton, CA 90221</p>
-            <p><strong>Tax Status:</strong> 501(c)(3) Exempt Organization</p>
-          </div>
-          <button
-            type="button"
-            onClick={onClose}
-            className="rounded-full bg-forest-950 hover:bg-forest-900 text-white font-semibold px-8 py-3 text-sm transition-colors"
-          >
-            Done
-          </button>
-        </div>
-      )}
+        )}
+      </div>
     </ModalShell>
   );
 }
@@ -933,10 +960,10 @@ function ContactModalComponent({
           <div className="bg-sand-100/90 rounded-2xl p-4 my-4 flex items-center justify-between border border-forest-950/5">
             <div>
               <p className="text-xs font-bold text-forest-950">24/7 Confidential Helpline</p>
-              <p className="text-base font-display text-leaf-600 font-bold">(310) 639-1695</p>
+              <p className="text-base font-display text-leaf-600 font-bold">(310) 617-4079</p>
             </div>
             <a
-              href="tel:3106391695"
+              href="tel:3106174079"
               className="px-4 py-2 rounded-full bg-forest-950 text-white text-xs font-semibold hover:bg-forest-900"
             >
               Call Now
@@ -1010,7 +1037,7 @@ function ContactModalComponent({
             Thank you, {name}. Your message has been safely received by our care team. We will respond through your designated contact channel with utmost discretion.
           </p>
           <div className="bg-sand-100 rounded-2xl p-4 text-xs text-forest-900/70 mb-6 text-left space-y-1">
-            <p><strong>Emergency:</strong> If you are in immediate physical danger, call 911 or the 24/7 hotline at (310) 639-1695.</p>
+            <p><strong>Emergency:</strong> If you are in immediate physical danger, call 911 or the 24/7 hotline at (310) 617-4079.</p>
             <p><strong>In Person:</strong> 208 N. Long Beach Blvd, Compton, CA 90221</p>
           </div>
           <button

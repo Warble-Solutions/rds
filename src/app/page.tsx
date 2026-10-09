@@ -271,51 +271,72 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 9. Testimonial Marquee Grid */}
+      {/* 9. The RDS Sisterhood Pillars */}
       <section className="bg-forest-950 text-sand-50 py-24 overflow-hidden">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <div className="text-center mb-14">
             <p className="uppercase tracking-[0.2em] text-olive-400 text-xs font-semibold mb-4">
-              In Their Own Words
+              One Sisterhood • One Purpose • One Heart
             </p>
-            <h2 className="font-display text-3xl sm:text-4xl text-white">
-              Anonymous Voices of Resilience
+            <h2 className="font-display text-3xl sm:text-4xl text-white mb-4">
+              We Rise Together. We Heal Together.
             </h2>
+            <p className="text-sand-100/70 max-w-2xl mx-auto text-sm sm:text-base leading-relaxed">
+              At Restoration Diversion Services, women find more than services — they find sisterhood, mutual encouragement, and a safe community dedicated to lifelong freedom.
+            </p>
           </div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {[
-              'RDS gave me back the one thing I thought I\u2019d lost forever \u2014 hope.',
-              'The staff treated me like a human being, not a case number. That changed everything.',
-              'I walked in broken. I walked out with a plan, a purpose, and a future.',
-              'They didn\u2019t just help me escape \u2014 they helped me build a life worth living.',
-              'For the first time in years, I feel safe. I feel free. I feel like myself again.',
-              'My case manager believed in me before I believed in myself.',
-            ].map((quote, idx) => (
+              {
+                title: 'Trauma-Informed Care',
+                text: "Every interaction is grounded in empathy, safety, and respect for each woman's individual pace and choices.",
+              },
+              {
+                title: 'Whole Woman Support',
+                text: 'We address the whole woman — not just crisis response. Safe housing, physical health, emotional wellness, and independence together.',
+              },
+              {
+                title: 'Sisterhood & Belonging',
+                text: 'Trafficking creates isolation. RDS replaces fear with a lifelong community where women lift each other up.',
+              },
+              {
+                title: 'From Crisis to Stability',
+                text: 'Immediate emergency hotel stays and crisis intervention that lead into housing, education, and career pathways.',
+              },
+              {
+                title: 'Community Bridge',
+                text: 'Connecting participants with Compton College counseling, legal diversion alternatives, and regional care partners.',
+              },
+              {
+                title: 'Self-Determined Future',
+                text: 'Empowering each woman with life skills, financial literacy, and the confidence to author her own next chapter.',
+              },
+            ].map((pillar, idx) => (
               <div
                 key={idx}
                 data-reveal={String((idx % 3) + 1)}
-                className="bg-white/5 rounded-2xl p-8 border border-white/10 hover:bg-white/8 transition-colors"
+                className="bg-white/5 rounded-2xl p-8 border border-white/10 hover:bg-white/8 transition-colors flex flex-col justify-between"
               >
-                <svg
-                  className="h-8 w-8 text-olive-400/60 mb-4"
-                  viewBox="0 0 24 24"
-                  fill="currentColor"
-                >
-                  <path d="M7 7c-2.8 0-5 2.2-5 5v5h5v-5H5c0-1.1.9-2 2-2V7zm10 0c-2.8 0-5 2.2-5 5v5h5v-5h-2c0-1.1.9-2 2-2V7z" />
-                </svg>
-                <p className="text-sand-100/90 leading-relaxed text-sm">
-                  &ldquo;{quote}&rdquo;
-                </p>
-                <p className="text-sand-100/40 text-xs mt-4">\u2014 Survivor</p>
+                <div>
+                  <div className="h-10 w-10 rounded-xl bg-leaf-600/20 text-olive-400 flex items-center justify-center mb-5 font-display font-bold text-sm">
+                    0{idx + 1}
+                  </div>
+                  <h3 className="font-display text-lg text-white mb-2">
+                    {pillar.title}
+                  </h3>
+                  <p className="text-sand-100/80 leading-relaxed text-sm">
+                    {pillar.text}
+                  </p>
+                </div>
               </div>
             ))}
           </div>
-          <div className="text-center mt-10">
+          <div className="text-center mt-12">
             <Link
               href="/stories"
-              className="inline-block rounded-full border border-sand-50/30 hover:border-sand-50/60 font-semibold px-7 py-3.5 transition-colors"
+              className="inline-block rounded-full border border-sand-50/30 hover:border-sand-50/60 font-semibold px-8 py-3.5 text-sm transition-colors text-sand-50"
             >
-              Read Survivors&apos; Stories
+              Explore Our Sisterhood
             </Link>
           </div>
         </div>
@@ -474,7 +495,7 @@ export default function HomePage() {
                   <PhoneIcon className="h-5 w-5" />
                 </span>
                 <span className="text-forest-950/85">
-                  (310) 639-1695 · 24/7 confidential line
+                  (310) 617-4079 · 24/7 confidential line
                 </span>
               </div>
             </div>
@@ -492,7 +513,7 @@ export default function HomePage() {
                 Thank you for reaching out. An RDS care team member will review your message and respond with utmost discretion.
               </p>
               <div className="bg-sand-100 rounded-2xl p-4 text-xs text-forest-900/70 text-left w-full max-w-sm mb-6 space-y-1">
-                <p><strong>Immediate crisis:</strong> Call (310) 639-1695 (24/7)</p>
+                <p><strong>Immediate crisis:</strong> Call (310) 617-4079 (24/7)</p>
                 <p><strong>Walk-In:</strong> 208 N. Long Beach Blvd, Compton, CA</p>
               </div>
               <button

@@ -55,27 +55,27 @@ export function AboutClient() {
         <div className="grid grid-cols-2 gap-4" data-reveal="2">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src="/gallery/RDSMeeting11.jpg"
-            alt=""
-            className="rounded-2xl h-56 w-full object-cover"
+            src="/gallery/graduation-4.jpg"
+            alt="RDS Sisterhood & Community"
+            className="rounded-2xl h-56 w-full object-cover shadow-md"
           />
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src="/gallery/RDSMeeting13.JPG"
-            alt=""
-            className="rounded-2xl h-56 w-full object-cover mt-8"
+            src="/gallery/graduation-9.jpg"
+            alt="RDS Graduation Ceremony"
+            className="rounded-2xl h-56 w-full object-cover mt-8 shadow-md"
           />
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src="/gallery/RDSMeeting23.jpg"
-            alt=""
-            className="rounded-2xl h-56 w-full object-cover"
+            src="/gallery/graduation-18.jpg"
+            alt="RDS Diversion Program Celebration"
+            className="rounded-2xl h-56 w-full object-cover shadow-md"
           />
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src="/gallery/RDSMeeting26.jpg"
-            alt=""
-            className="rounded-2xl h-56 w-full object-cover mt-8"
+            src="/gallery/graduation-22.jpg"
+            alt="RDS Community Support"
+            className="rounded-2xl h-56 w-full object-cover mt-8 shadow-md"
           />
         </div>
       </section>

@@ -28,10 +28,10 @@ export function GetHelpClient() {
                 24/7 Confidential Helpline
               </p>
               <a
-                href="tel:3106391695"
+                href="tel:3106174079"
                 className="font-display text-2xl sm:text-3xl font-bold hover:text-white/90 transition-colors"
               >
-                (310) 639-1695
+                (310) 617-4079
               </a>
             </div>
           </div>
@@ -68,7 +68,7 @@ export function GetHelpClient() {
             <ul className="space-y-2 mb-6">
               {[
                 'Walk into the Drop-In Center — no appointment needed',
-                'Call our 24/7 helpline: (310) 639-1695',
+                'Call our 24/7 helpline: (310) 617-4079',
                 'Everything is free and confidential',
                 'No ID, no paperwork, no questions you are not ready for',
               ].map((item) => (
@@ -79,7 +79,7 @@ export function GetHelpClient() {
               ))}
             </ul>
             <a
-              href="tel:3106391695"
+              href="tel:3106174079"
               className="rounded-full bg-clay-500 hover:bg-clay-600 text-white font-semibold px-7 py-3 text-sm transition-colors text-center"
             >
               Call Now
@@ -111,7 +111,7 @@ export function GetHelpClient() {
               ))}
             </ul>
             <a
-              href="tel:3106391695"
+              href="tel:3106174079"
               className="rounded-full bg-forest-950 hover:bg-forest-900 text-white font-semibold px-7 py-3 text-sm transition-colors text-center"
             >
               Call for Guidance
@@ -134,7 +134,7 @@ export function GetHelpClient() {
                 'National Human Trafficking Hotline: 1-888-373-7888',
                 'Text "HELP" to 233733 (BeFree)',
                 'Local law enforcement: call 911',
-                'RDS helpline: (310) 639-1695',
+                'RDS helpline: (310) 617-4079',
               ].map((item) => (
                 <li key={item} className="flex items-start gap-2.5 text-sm text-forest-900/80">
                   <span className="h-2 w-2 rounded-full bg-olive-500 mt-1.5 flex-shrink-0" />
@@ -220,8 +220,8 @@ export function GetHelpClient() {
                 <div className="flex items-start gap-3 text-sm text-forest-900/80">
                   <PhoneIcon className="h-4 w-4 text-leaf-600 mt-0.5 flex-shrink-0" />
                   <div>
-                    <a href="tel:3106391695" className="font-semibold text-forest-950 hover:text-leaf-600 transition-colors">
-                      (310) 639-1695
+                    <a href="tel:3106174079" className="font-semibold text-forest-950 hover:text-leaf-600 transition-colors">
+                      (310) 617-4079
                     </a>
                     <p>24/7 · Free · Confidential</p>
                   </div>
@@ -324,10 +324,10 @@ export function GetHelpClient() {
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
             <a
-              href="tel:3106391695"
+              href="tel:3106174079"
               className="rounded-full bg-clay-500 hover:bg-clay-600 text-white font-semibold px-8 py-3 text-sm transition-colors"
             >
-              Call RDS: (310) 639-1695
+              Call RDS: (310) 617-4079
             </a>
             <a
               href="tel:18883737888"
@@ -372,7 +372,7 @@ export function GetHelpClient() {
               },
               {
                 title: 'Memorize key numbers',
-                text: 'Remember: RDS (310) 639-1695 and National Hotline 1-888-373-7888. Delete call logs after reaching out.',
+                text: 'Remember: RDS (310) 617-4079 and National Hotline 1-888-373-7888. Delete call logs after reaching out.',
               },
               {
                 title: 'Tell someone you trust',
@@ -455,10 +455,10 @@ export function GetHelpClient() {
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <a
-              href="tel:3106391695"
+              href="tel:3106174079"
               className="rounded-full bg-clay-500 hover:bg-clay-600 text-white font-bold px-10 py-4 text-base transition-colors shadow-lg"
             >
-              Call (310) 639-1695
+              Call (310) 617-4079
             </a>
             <Link
               href="/program"

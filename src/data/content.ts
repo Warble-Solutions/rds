@@ -115,8 +115,8 @@ export const PROGRAMS: ProgramItem[] = [
     title: 'Crisis Intervention & Case Management',
     tag: 'Individualized support',
     icon: 'heartShield',
-    img: '/images/hero-case-management.jpg',
-    img2: '/gallery/RDSMeeting14.JPG',
+    img: '/gallery/graduation-2.jpg',
+    img2: '/gallery/graduation-15.jpg',
     text: 'RDS provides individualized support based upon each woman\'s needs and goals. We don\'t just ask, "What happened to you?" We help determine, "What do you need now, and where do you want to go next?" This includes exit assistance, safety planning, emergency housing, relocation, transportation, advocacy, and ongoing follow-up.',
     short: 'We help address tonight\'s crisis while working toward tomorrow\'s stability.',
     points: [
@@ -176,7 +176,7 @@ export const PROGRAMS: ProgramItem[] = [
     tag: 'Meeting women where they are',
     icon: 'compass',
     img: '/images/hero-street-outreach.jpg',
-    img2: '/gallery/RDSMeeting17.JPG',
+    img2: '/gallery/graduation-13.jpg',
     text: 'Not every woman experiencing exploitation is ready to walk into a service agency. RDS conducts outreach in high-risk areas, providing food, hygiene products, clothing, safety resources, trafficking information, and pathways into services. The message is: "When you\'re ready, there is somewhere you can go."',
     short: 'Outreach in high-risk areas with one message: when you\'re ready, there is somewhere you can go.',
     points: [
@@ -387,64 +387,54 @@ export const FAQS: FAQItem[] = [
 ];
 
 export const FEATURED_EVENT = {
-  title: 'Compton Human Trafficking Task Force Meeting',
-  type: 'Recognize, Respond, Restore',
-  date: 'July 23, 2026 · Sponsored by RDS',
+  title: 'Compton Human Trafficking Task Force (CHTTF)',
+  type: 'Task Force & Community',
+  date: 'Quarterly Convenings · Compton, CA',
   place: 'Compton, CA',
-  text: 'The Compton Human Trafficking Task Force (CHTTF) convened on July 23, 2026, bringing together survivors, community organizations, service providers, law enforcement, advocates, and other partners committed to preventing human trafficking and supporting survivors. The meeting opened with a welcome from Pamela Bryant, Executive Director of RDS, followed by prayer led by Abel Prudhomme, CHTTF Chairperson and RDS Program Director. A highlight was Survivor Voices, featuring De\'Aija, who courageously shared their experiences, progress, and hope for the future. A central message: everyone has a critical piece of the puzzle — and without your piece, the picture is not complete. When we put all of our pieces together, the picture we are creating is beautiful: a survivor who is no longer simply surviving, but healing, restored, empowered, independent, and thriving. Together, every piece matters. Together, we complete the picture.',
-  img: '/gallery/RDSMeeting9.jpg',
+  text: 'Restoration Diversion Services actively participates in and convenes alongside the Compton Human Trafficking Task Force (CHTTF). The task force brings together survivors, community-based organizations, legal advocates, healthcare providers, and regional partners united in preventing exploitation and restoring dignity. Official task force updates, upcoming convening agendas, and partner reports will be published here as approved. To join the task force network or inquire about meeting participation, please reach out to RDS.',
+  img: '/gallery/graduation-24.jpg',
 };
 
 export const UPCOMING_EVENTS = [
   {
-    day: '18',
-    mon: 'JUL',
-    title: 'Survivor Empowerment Workshop',
-    time: '10:00 AM – 1:00 PM',
-    place: 'RDS Drop-In Center',
-    type: 'Workshop',
+    day: 'REC',
+    mon: 'BI-WK',
+    title: 'Sisterhood Empowerment & Wellness Circles',
+    time: '11:00 AM – 1:00 PM',
+    place: 'RDS Drop-In Center · Compton',
+    type: 'Sisterhood',
     icon: 'heartHand',
-    text: 'A guided session on financial literacy, self-advocacy, and goal-setting for program participants and drop-in guests.',
+    text: 'Trauma-informed group sessions focusing on healing, life skills, peer support, and goal-setting for drop-in guests and program participants.',
   },
   {
-    day: '25',
-    mon: 'JUL',
-    title: 'Community Awareness Night',
-    time: '6:00 PM – 8:00 PM',
-    place: 'Compton Community Center',
-    type: 'Awareness',
-    icon: 'compass',
-    text: 'An open evening for neighbors to learn the signs of trafficking, meet our team, and discover how to get involved.',
-  },
-  {
-    day: '08',
-    mon: 'AUG',
-    title: 'Back-to-School Resource Drive',
-    time: 'All day',
-    place: 'RDS Drop-In Center',
-    type: 'Community Drive',
-    icon: 'briefcase',
-    text: 'Collecting backpacks, supplies, and hygiene kits for survivors and their children ahead of the new school year.',
-  },
-  {
-    day: '21',
-    mon: 'AUG',
-    title: 'Volunteer Orientation & Training',
-    time: '5:30 PM – 7:00 PM',
-    place: 'Virtual + In-Person',
-    type: 'Training',
+    day: 'QTR',
+    mon: 'CHTTF',
+    title: 'Compton Human Trafficking Task Force Convening',
+    time: 'Morning Session',
+    place: 'Compton Partner Facility',
+    type: 'Task Force',
     icon: 'users',
-    text: 'New-volunteer onboarding covering trauma-informed care, confidentiality, and how to support at the Drop-In Center.',
+    text: 'Collaborative convening bringing together service providers, community advocates, and regional partners to coordinate anti-trafficking efforts.',
   },
   {
-    day: '12',
-    mon: 'SEP',
-    title: 'Partner Roundtable: Housing First',
-    time: '9:00 AM – 11:00 AM',
-    place: 'Compton College',
-    type: 'Partner Meeting',
-    icon: 'book',
-    text: 'Regional shelters and housing partners gather to coordinate emergency placement pathways for survivors.',
+    day: 'REC',
+    mon: 'MTHLY',
+    title: 'Drop-In Center Essentials & Resource Distribution',
+    time: '10:00 AM – 4:00 PM',
+    place: '208 N. Long Beach Blvd',
+    type: 'Community Care',
+    icon: 'briefcase',
+    text: 'Distributing hygiene kits, clothing, hot meals, transit passes, and essential care packages to women visiting the center.',
+  },
+  {
+    day: 'REC',
+    mon: 'MTHLY',
+    title: 'Volunteer & Community Supporter Orientation',
+    time: '5:30 PM – 7:00 PM',
+    place: 'Virtual & In-Person Options',
+    type: 'Training',
+    icon: 'compass',
+    text: 'Orientation covering trauma-informed awareness, confidentiality guidelines, and practical ways to support the RDS Drop-In Center.',
   },
 ];
 
@@ -480,52 +470,16 @@ export const PAST_EVENTS = [
     img: '/gallery/rds-graduation-cover.jpg',
   },
   {
-    title: 'Human Trafficking Awareness Walk',
-    date: 'January 2026',
-    tag: 'Awareness',
-    img: '/gallery/RDSMeeting7.jpg',
+    title: 'RDS Sisterhood & Survivor Empowerment Gathering',
+    date: 'Spring 2026',
+    tag: 'Sisterhood',
+    img: '/gallery/graduation-1.jpg',
   },
   {
-    title: 'Holiday Drive for Drop-In Guests',
-    date: 'December 2025',
-    tag: 'Community Drive',
-    img: '/gallery/RDSMeeting24.JPG',
-  },
-  {
-    title: 'Community Resource Fair',
-    date: 'October 2025',
-    tag: 'Outreach',
-    img: '/gallery/RDSMeeting28.JPG',
-  },
-  {
-    title: 'Back-to-School Supply Distribution',
-    date: 'August 2025',
-    tag: 'Community Drive',
-    img: '/gallery/RDSMeeting36.JPG',
-  },
-  {
-    title: 'Survivor Leadership Retreat',
-    date: 'June 2025',
-    tag: 'Workshop',
-    img: '/gallery/RDSMeeting30.JPG',
-  },
-  {
-    title: 'Faith Community Partnership Breakfast',
-    date: 'May 2025',
-    tag: 'Partner Meeting',
-    img: '/gallery/RDSMeeting42.JPG',
-  },
-  {
-    title: 'Night Outreach on The Blade',
-    date: 'April 2025',
-    tag: 'Outreach',
-    img: '/images/hero-street-outreach.jpg',
-  },
-  {
-    title: 'Annual Fundraising Gala',
-    date: 'March 2025',
-    tag: 'Fundraiser',
-    img: '/gallery/RDSMeeting47.JPG',
+    title: 'Compton Community & Partner Collaboration Convening',
+    date: '2026',
+    tag: 'Community',
+    img: '/gallery/graduation-24.jpg',
   },
 ];
 
@@ -537,53 +491,27 @@ export const EVENT_STATS: StatItem[] = [
 ];
 
 export const FEATURED_STORY = {
-  name: "A Survivor's Journey",
-  tag: 'From the Blade to a different future',
-  img: '/images/hero-empowerment.jpg',
-  quote: 'I\'ve been where you are. You can make it too.',
-  text: 'She first walked into the Drop-In Center for a hot shower and a meal. She left with a case manager who never gave up on her. Over the following months, RDS helped her with emergency housing, safety planning, and enrollment at Compton College with one-on-one counseling and FAFSA support. Through the Sisterhood, she found women who understood. Today she reaches back — mentoring other survivors walking the same road. Her past does not determine her future.',
+  name: 'The Journey to Freedom',
+  tag: 'Restoration • Sisterhood • Independence',
+  img: '/gallery/rds-graduation-cover.jpg',
+  quote: 'Trafficking creates isolation. The RDS Sisterhood creates connection, healing, and independence.',
+  text: 'At Restoration Diversion Services, women find a pathway from crisis on the Blade to long-term stability. From emergency shelter and hot meals at our Drop-In Center to trauma-informed counseling in the Serenity Room, one-on-one Compton College enrollment guidance, and peer mentorship, our continuum of care meets women wherever they are.',
   milestones: [
-    'Safe housing secured',
-    'Enrolled at Compton College',
-    'Financial empowerment & credit repair',
-    'Now a peer mentor in the Sisterhood',
+    'Safe emergency housing & stabilization',
+    'Trauma-informed counseling & care',
+    'College enrollment & career pathways',
+    'A lifelong Sisterhood of peer support',
   ],
 };
 
-export const SURVIVOR_STORIES = [
-  {
-    id: '208-1',
-    theme: 'Finding the door',
-    icon: 'building',
-    img: '/gallery/RDSMeeting5.JPG',
-    quote: 'RDS has been a tremendous source of support throughout this journey.',
-    text: "After years of feeling invisible, I found the Drop-In Center almost by accident. What I found there was a team that didn't ask me to explain myself before helping — just a hot meal, a safe seat, and people who listened. That first visit turned into case management, then counseling, then a job.",
-  },
-  {
-    id: '208-3',
-    theme: 'A future worth building',
-    icon: 'plant',
-    img: '/gallery/RDSMeeting6.JPG',
-    quote: "The team at RDS has given me something I hadn't felt in years — hope.",
-    text: "I entered the Survivor Diversion Program not really believing anything would change. Group sessions with people who understood — really understood — shifted something in me. My case manager helped me get my GED and find housing. I'm building a future instead of just surviving the day.",
-  },
-  {
-    id: '208-4',
-    theme: 'Safe at last',
-    icon: 'heartHand',
-    img: '/gallery/RDSMeeting21.JPG',
-    quote: 'Today, I am blessed, happy, and safe, thanks to the unwavering support of the RDS team.',
-    text: "Escaping wasn't one moment — it took several tries and a lot of fear. What made the difference was having somewhere to go that didn't feel like another system to survive. RDS helped me navigate legal paperwork, find temporary housing, and slowly rebuild trust in myself and in other people.",
-  },
-  {
-    id: '208-5',
-    theme: 'Standing on firmer ground',
-    icon: 'briefcase',
-    img: '/gallery/RDSMeeting25.JPG',
-    quote: 'With their help, support, and resources, I am now standing on firmer ground.',
-    text: 'I came to RDS with nothing but the clothes I was wearing. The supportive services program connected me to counseling, parenting resources, and eventually a path back to stable work. I still have hard days, but I have a foundation now — and a team that still checks in.',
-  },
-];
+export const SURVIVOR_STORIES: Array<{
+  id: string;
+  theme: string;
+  icon: string;
+  img: string;
+  quote: string;
+  text: string;
+}> = [];
 
 export const BEHIND_STORY_STEPS = [
   {
@@ -817,6 +745,46 @@ export const FUND_ALLOCATION = [
   { label: 'Education & Employment', percentage: 20, color: 'bg-olive-500' },
   { label: 'Street Outreach & Task Force', percentage: 15, color: 'bg-forest-700' },
   { label: 'Administration & Governance', percentage: 5, color: 'bg-sand-400' },
+];
+
+/* ─────────────────────────────────────────────────────────────
+   RDS Newsletters Data
+───────────────────────────────────────────────────────────── */
+
+export interface NewsletterItem {
+  title: string;
+  issue: string;
+  date: string;
+  description: string;
+  downloadUrl?: string;
+  coverImg: string;
+}
+
+export const RDS_NEWSLETTERS: NewsletterItem[] = [
+  {
+    title: 'The Restoration Dispatch — Fall 2026',
+    issue: 'Quarterly Edition · Fall 2026',
+    date: 'Fall 2026',
+    description: 'Special coverage of our 2026 Diversion Program graduation ceremony, City Pride Awards Gala at The Proud Bird, and street outreach expansion along Long Beach Boulevard.',
+    downloadUrl: '#',
+    coverImg: '/gallery/rds-proud-bird-cover.jpg',
+  },
+  {
+    title: 'The Restoration Dispatch — Summer 2026',
+    issue: 'Quarterly Edition · Summer 2026',
+    date: 'Summer 2026',
+    description: 'Compton College enrollment counseling pathways for participants, Serenity Room wellness highlights, and regional anti-trafficking task force updates.',
+    downloadUrl: '#',
+    coverImg: '/gallery/rds-graduation-cover.jpg',
+  },
+  {
+    title: 'The Restoration Dispatch — Spring 2026',
+    issue: 'Quarterly Edition · Spring 2026',
+    date: 'Spring 2026',
+    description: 'Drop-In Center milestones, volunteer spotlights, and community resource distribution serving women and families across South Los Angeles.',
+    downloadUrl: '#',
+    coverImg: '/gallery/RDSMeeting24.JPG',
+  },
 ];
 
 /* ─────────────────────────────────────────────────────────────

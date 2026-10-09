@@ -23,7 +23,7 @@ export function EventsClient() {
         eyebrow="Events"
         title="Community, action, and awareness"
         text="RDS brings people together — task forces, partners, and neighbors — to build a stronger, more coordinated fight against human trafficking."
-        img="/gallery/RDSMeeting9.jpg"
+        img="/gallery/rds-proud-bird-cover.jpg"
       />
 
       {/* 2. Stats Bar */}
@@ -78,7 +78,7 @@ export function EventsClient() {
               }
               className="inline-flex items-center gap-2 rounded-full bg-clay-500 hover:bg-clay-600 text-white font-semibold px-7 py-3.5 transition-colors cursor-pointer shadow-md"
             >
-              <MailIcon className="h-4 w-4" /> RSVP for Meeting
+              <MailIcon className="h-4 w-4" /> Inquire &amp; Connect with CHTTF
             </button>
           </div>
         </div>
@@ -89,10 +89,10 @@ export function EventsClient() {
         <div className="mx-auto max-w-5xl px-5 sm:px-8">
           <div className="text-center max-w-2xl mx-auto mb-14" data-reveal="true">
             <p className="uppercase tracking-[0.2em] text-leaf-600 text-xs font-semibold mb-4">
-              Mark Your Calendar
+              Community Calendar
             </p>
             <h2 className="font-display text-3xl sm:text-4xl text-forest-950">
-              Upcoming events
+              Ongoing &amp; upcoming gatherings
             </h2>
           </div>
           <div className="space-y-4">
@@ -103,10 +103,10 @@ export function EventsClient() {
                 className="group bg-white rounded-2xl p-5 sm:p-6 shadow-sm hover:shadow-lg transition-all flex flex-col sm:flex-row gap-5 sm:items-center"
               >
                 <div className="flex-shrink-0 w-16 h-16 rounded-xl bg-forest-950 text-white flex flex-col items-center justify-center">
-                  <span className="font-display text-2xl leading-none">
+                  <span className="font-display text-xs font-bold leading-none tracking-wider text-sand-50">
                     {event.day}
                   </span>
-                  <span className="text-[10px] tracking-widest text-olive-400 mt-1">
+                  <span className="text-[10px] tracking-widest text-olive-400 mt-1 font-semibold">
                     {event.mon}
                   </span>
                 </div>
@@ -141,7 +141,7 @@ export function EventsClient() {
                   }
                   className="flex-shrink-0 self-start sm:self-center rounded-full border border-forest-950/15 hover:border-leaf-600 hover:bg-leaf-600 hover:text-white text-forest-950 text-sm font-semibold px-6 py-2.5 transition-all cursor-pointer shadow-sm"
                 >
-                  RSVP
+                  Connect / RSVP
                 </button>
               </div>
             ))}
