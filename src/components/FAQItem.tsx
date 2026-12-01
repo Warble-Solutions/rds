@@ -14,6 +14,7 @@ export function FAQItem({ q, a }: FAQItemProps) {
     <div className="border border-forest-950/10 rounded-2xl bg-white overflow-hidden">
       <button
         type="button"
+        aria-expanded={open}
         onClick={() => setOpen((prev) => !prev)}
         className="w-full flex items-center justify-between gap-4 px-6 py-5 text-left cursor-pointer"
       >

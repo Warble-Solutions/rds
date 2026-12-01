@@ -25,7 +25,7 @@ export function StatsBar({
               <div className="font-display text-4xl sm:text-5xl text-forest-950 mb-1">
                 {stat.value}
               </div>
-              <div className="text-xs font-semibold uppercase tracking-wider text-forest-900/50 mt-1">
+              <div className="text-xs font-semibold uppercase tracking-wider text-forest-900/75 mt-1">
                 {stat.label}
               </div>
             </div>
@@ -43,7 +43,7 @@ export function StatsBar({
             <div className="font-display text-3xl sm:text-4xl text-olive-400">
               {stat.value}
             </div>
-            <div className="text-sm text-sand-100/70 mt-1">{stat.label}</div>
+            <div className="text-sm text-sand-100/80 mt-1">{stat.label}</div>
           </div>
         ))}
       </div>
