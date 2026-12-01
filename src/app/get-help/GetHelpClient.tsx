@@ -1,18 +1,17 @@
-'use client';
-
 import React from 'react';
 import Link from 'next/link';
 import { PageHeader } from '@/components/PageHeader';
 import { DynamicIcon, ArrowRightIcon, PhoneIcon, PinIcon, MailIcon } from '@/components/Icons';
+import { SITE_CONTACT } from '@/data/content';
 
 export function GetHelpClient() {
   return (
     <div>
-      {/* 1. Hero — urgent, empathetic tone */}
+      {/* 1. Hero: urgent, empathetic tone */}
       <PageHeader
         eyebrow="You Are Not Alone"
         title="Help is here. Right now."
-        text="Whether you are experiencing trafficking, supporting someone who is, or just need a safe place to go — RDS is here for you. Everything is free, confidential, and judgment-free."
+        text="Whether you are experiencing trafficking, supporting someone who is, or just need a safe place to go, RDS is here for you. Everything is free, confidential, and judgment-free."
         img="/images/hero-get-help.jpg"
       />
 
@@ -24,18 +23,18 @@ export function GetHelpClient() {
               <PhoneIcon className="h-6 w-6" />
             </div>
             <div>
-              <p className="text-xs font-semibold uppercase tracking-wider text-white/80">
+              <p className="text-xs font-semibold uppercase tracking-wider text-white">
                 24/7 Confidential Helpline
               </p>
               <a
-                href="tel:3106174079"
+                href={SITE_CONTACT.helplineHref}
                 className="font-display text-2xl sm:text-3xl font-bold hover:text-white/90 transition-colors"
               >
-                (310) 617-4079
+                {SITE_CONTACT.helplineDisplay}
               </a>
             </div>
           </div>
-          <div className="text-center sm:text-right text-sm text-white/80">
+          <div className="text-center sm:text-right text-sm text-white">
             <p>Free · Confidential · No ID required</p>
             <p>If you are in immediate danger, call <strong>911</strong></p>
           </div>
@@ -63,12 +62,12 @@ export function GetHelpClient() {
               I need help
             </h3>
             <p className="text-sm text-forest-900/75 leading-relaxed mb-6 flex-1">
-              If you are being trafficked, exploited, or are in an unsafe situation — you do not have to figure this out alone. RDS can provide immediate safety, food, clothing, a place to rest, and a team that will not judge you.
+              If you are being trafficked, exploited, or are in an unsafe situation, you do not have to figure this out alone. RDS can provide immediate safety, food, clothing, a place to rest, and a team that will not judge you.
             </p>
             <ul className="space-y-2 mb-6">
               {[
-                'Walk into the Drop-In Center — no appointment needed',
-                'Call our 24/7 helpline: (310) 617-4079',
+                'Walk into the Drop-In Center, no appointment needed',
+                `Call our 24/7 helpline: ${SITE_CONTACT.helplineDisplay}`,
                 'Everything is free and confidential',
                 'No ID, no paperwork, no questions you are not ready for',
               ].map((item) => (
@@ -79,7 +78,7 @@ export function GetHelpClient() {
               ))}
             </ul>
             <a
-              href="tel:3106174079"
+              href={SITE_CONTACT.helplineHref}
               className="rounded-full bg-clay-500 hover:bg-clay-600 text-white font-semibold px-7 py-3 text-sm transition-colors text-center"
             >
               Call Now
@@ -95,7 +94,7 @@ export function GetHelpClient() {
               Someone I know needs help
             </h3>
             <p className="text-sm text-forest-900/75 leading-relaxed mb-6 flex-1">
-              If you suspect someone is being trafficked or exploited — a friend, family member, neighbor, or stranger — your concern matters. You don&apos;t need to be certain. RDS can guide you.
+              If you suspect someone is being trafficked or exploited, whether a friend, family member, neighbor, or stranger, your concern matters. You don&apos;t need to be certain. RDS can guide you.
             </p>
             <ul className="space-y-2 mb-6">
               {[
@@ -111,7 +110,7 @@ export function GetHelpClient() {
               ))}
             </ul>
             <a
-              href="tel:3106174079"
+              href={SITE_CONTACT.helplineHref}
               className="rounded-full bg-forest-950 hover:bg-forest-900 text-white font-semibold px-7 py-3 text-sm transition-colors text-center"
             >
               Call for Guidance
@@ -127,14 +126,14 @@ export function GetHelpClient() {
               I want to report trafficking
             </h3>
             <p className="text-sm text-forest-900/75 leading-relaxed mb-6 flex-1">
-              If you believe trafficking is happening in your community, you can report it. You do not need proof — your tip could save a life.
+              If you believe trafficking is happening in your community, you can report it. You do not need proof. Your tip could save a life.
             </p>
             <ul className="space-y-2 mb-6">
               {[
                 'National Human Trafficking Hotline: 1-888-373-7888',
                 'Text "HELP" to 233733 (BeFree)',
                 'Local law enforcement: call 911',
-                'RDS helpline: (310) 617-4079',
+                `RDS helpline: ${SITE_CONTACT.helplineDisplay}`,
               ].map((item) => (
                 <li key={item} className="flex items-start gap-2.5 text-sm text-forest-900/80">
                   <span className="h-2 w-2 rounded-full bg-olive-500 mt-1.5 flex-shrink-0" />
@@ -164,7 +163,7 @@ export function GetHelpClient() {
                 When you walk through our doors
               </h2>
               <p className="text-forest-900/80 leading-relaxed mb-6">
-                The RDS Drop-In Center is not a shelter — it&apos;s a safe space. There is no intake form to fill out, no ID to show, and no questions you&apos;re not ready to answer. You can come as you are.
+                The RDS Drop-In Center is not a shelter. It&apos;s a safe space. There is no intake form to fill out, no ID to show, and no questions you&apos;re not ready to answer. You can come as you are.
               </p>
 
               <div className="space-y-5">
@@ -183,7 +182,7 @@ export function GetHelpClient() {
                   },
                   {
                     title: 'Resources when you are ready',
-                    text: 'Case management, housing help, counseling, legal advocacy, education — all available when you decide you want them. On your timeline.',
+                    text: 'Case management, housing help, counseling, legal advocacy, and education, all available when you decide you want them. On your timeline.',
                   },
                 ].map((step) => (
                   <div key={step.title} className="flex items-start gap-4">
@@ -205,7 +204,7 @@ export function GetHelpClient() {
                 </div>
                 <div>
                   <h3 className="font-display text-xl text-forest-950">Drop-In Center</h3>
-                  <p className="text-xs text-forest-900/50">Walk-in · No appointment needed</p>
+                  <p className="text-xs text-forest-900/70">Walk-in · No appointment needed</p>
                 </div>
               </div>
 
@@ -213,24 +212,30 @@ export function GetHelpClient() {
                 <div className="flex items-start gap-3 text-sm text-forest-900/80">
                   <PinIcon className="h-4 w-4 text-leaf-600 mt-0.5 flex-shrink-0" />
                   <div>
-                    <p className="font-semibold text-forest-950">208 N. Long Beach Blvd</p>
-                    <p>Compton, CA 90221</p>
+                    <p className="font-semibold text-forest-950">{SITE_CONTACT.street}</p>
+                    <p>{SITE_CONTACT.cityStateZip}</p>
                   </div>
                 </div>
                 <div className="flex items-start gap-3 text-sm text-forest-900/80">
                   <PhoneIcon className="h-4 w-4 text-leaf-600 mt-0.5 flex-shrink-0" />
                   <div>
-                    <a href="tel:3106174079" className="font-semibold text-forest-950 hover:text-leaf-600 transition-colors">
-                      (310) 617-4079
+                    <a href={SITE_CONTACT.helplineHref} className="font-semibold text-forest-950 hover:text-leaf-600 transition-colors">
+                      {SITE_CONTACT.helplineDisplay}
                     </a>
-                    <p>24/7 · Free · Confidential</p>
+                    <p>24/7 Helpline · Free · Confidential</p>
+                    <p className="text-xs text-forest-900/70 mt-0.5">
+                      Office:{' '}
+                      <a href={SITE_CONTACT.officeHref} className="hover:text-leaf-600 hover:underline transition-colors">
+                        {SITE_CONTACT.officeDisplay}
+                      </a>
+                    </p>
                   </div>
                 </div>
                 <div className="flex items-start gap-3 text-sm text-forest-900/80">
                   <MailIcon className="h-4 w-4 text-leaf-600 mt-0.5 flex-shrink-0" />
                   <div>
-                    <a href="mailto:Dropin@restorationdiversion.org" className="font-semibold text-forest-950 hover:text-leaf-600 transition-colors">
-                      Dropin@restorationdiversion.org
+                    <a href={SITE_CONTACT.emailHref} className="font-semibold text-forest-950 hover:text-leaf-600 transition-colors">
+                      {SITE_CONTACT.email}
                     </a>
                     <p>Responded within 1 business day</p>
                   </div>
@@ -239,16 +244,16 @@ export function GetHelpClient() {
                   <DynamicIcon name="building" className="h-4 w-4 text-leaf-600 mt-0.5 flex-shrink-0" />
                   <div>
                     <p className="font-semibold text-forest-950">Hours</p>
-                    <p>Mon – Fri · 9:00 AM – 5:00 PM</p>
-                    <p className="text-xs text-forest-900/50">Helpline available 24/7</p>
+                    <p>{SITE_CONTACT.hoursShort}</p>
+                    <p className="text-xs text-forest-900/70">Helpline available 24/7</p>
                   </div>
                 </div>
               </div>
 
               <a
-                href="https://maps.google.com/?q=208+N+Long+Beach+Blvd+Compton+CA+90221"
+                href={SITE_CONTACT.mapsUrl}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="rounded-full bg-forest-950 hover:bg-forest-900 text-white font-semibold px-7 py-3 text-sm transition-colors flex items-center justify-center gap-2"
               >
                 <PinIcon className="h-4 w-4" /> Get Directions
@@ -268,7 +273,7 @@ export function GetHelpClient() {
             How to recognize human trafficking
           </h2>
           <p className="text-forest-900/70 text-sm leading-relaxed">
-            Trafficking can happen anywhere — in homes, businesses, neighborhoods. Here are warning signs that someone may need help.
+            Trafficking can happen anywhere, in homes, businesses, and neighborhoods. Here are warning signs that someone may need help.
           </p>
         </div>
 
@@ -281,7 +286,7 @@ export function GetHelpClient() {
             },
             {
               title: 'Signs of abuse or neglect',
-              text: 'Visible injuries, malnourishment, exhaustion, or poor hygiene — especially when the person seems fearful.',
+              text: 'Visible injuries, malnourishment, exhaustion, or poor hygiene, especially when the person seems fearful.',
               icon: 'heartShield',
             },
             {
@@ -319,15 +324,15 @@ export function GetHelpClient() {
         </div>
 
         <div className="mt-10 text-center" data-reveal="3">
-          <p className="text-sm text-forest-900/60 mb-3">
+          <p className="text-sm text-forest-900/70 mb-3">
             If you see these signs, trust your instinct. You do not need proof to call.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
             <a
-              href="tel:3106174079"
+              href={SITE_CONTACT.helplineHref}
               className="rounded-full bg-clay-500 hover:bg-clay-600 text-white font-semibold px-8 py-3 text-sm transition-colors"
             >
-              Call RDS: (310) 617-4079
+              Call RDS: {SITE_CONTACT.helplineDisplay}
             </a>
             <a
               href="tel:18883737888"
@@ -348,7 +353,7 @@ export function GetHelpClient() {
           <h2 className="font-display text-3xl sm:text-4xl text-white mb-6">
             Safety tips if you are being monitored
           </h2>
-          <p className="text-sand-100/75 leading-relaxed mb-8 text-sm">
+          <p className="text-sand-100/80 leading-relaxed mb-8 text-sm">
             If someone is monitoring your phone or computer activity, please be careful when reaching out. Here are some steps to protect yourself:
           </p>
 
@@ -356,7 +361,7 @@ export function GetHelpClient() {
             {[
               {
                 title: 'Use a safe device',
-                text: 'If your phone is being monitored, use a friend\'s phone, a library computer, or a public device to contact us.',
+                text: "If your phone is being monitored, use a friend's phone, a library computer, or a public device to contact us.",
               },
               {
                 title: 'Clear your browsing history',
@@ -364,7 +369,7 @@ export function GetHelpClient() {
               },
               {
                 title: 'Call from a safe place',
-                text: 'If you can call, find a moment when you are alone — a restroom, a walk outside, or during an errand.',
+                text: 'If you can call, find a moment when you are alone, such as in a restroom, on a walk outside, or during an errand.',
               },
               {
                 title: 'Text instead of calling',
@@ -372,16 +377,16 @@ export function GetHelpClient() {
               },
               {
                 title: 'Memorize key numbers',
-                text: 'Remember: RDS (310) 617-4079 and National Hotline 1-888-373-7888. Delete call logs after reaching out.',
+                text: `Remember: RDS ${SITE_CONTACT.helplineDisplay} and National Hotline 1-888-373-7888. Delete call logs after reaching out.`,
               },
               {
                 title: 'Tell someone you trust',
-                text: 'If there is one person you trust — a coworker, neighbor, teacher, nurse — let them know you need help.',
+                text: 'If there is one person you trust, like a coworker, neighbor, teacher, or nurse, let them know you need help.',
               },
             ].map((tip) => (
               <div key={tip.title} className="bg-white/5 rounded-2xl p-5 border border-white/10">
                 <h3 className="font-display text-sm text-olive-400 mb-1">{tip.title}</h3>
-                <p className="text-xs text-sand-100/70 leading-relaxed">{tip.text}</p>
+                <p className="text-xs text-sand-100/75 leading-relaxed">{tip.text}</p>
               </div>
             ))}
           </div>
@@ -437,7 +442,7 @@ export function GetHelpClient() {
               <div>
                 <h3 className="font-display text-base text-forest-950 mb-0.5">{hotline.name}</h3>
                 <p className="font-bold text-sm text-forest-950">{hotline.phone}</p>
-                <p className="text-xs text-forest-900/50">{hotline.text}</p>
+                <p className="text-xs text-forest-900/70">{hotline.text}</p>
               </div>
             </a>
           ))}
@@ -451,14 +456,14 @@ export function GetHelpClient() {
             You deserve safety, healing, and a future you choose.
           </h2>
           <p className="text-forest-900/70 leading-relaxed text-sm sm:text-base mb-8">
-            It does not matter how you got here. What matters is that you are here now. RDS will meet you exactly where you are — with dignity, patience, and real help.
+            It does not matter how you got here. What matters is that you are here now. RDS will meet you exactly where you are, with dignity, patience, and real help.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <a
-              href="tel:3106174079"
+              href={SITE_CONTACT.helplineHref}
               className="rounded-full bg-clay-500 hover:bg-clay-600 text-white font-bold px-10 py-4 text-base transition-colors shadow-lg"
             >
-              Call (310) 617-4079
+              Call {SITE_CONTACT.helplineDisplay}
             </a>
             <Link
               href="/program"

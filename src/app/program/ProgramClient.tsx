@@ -1,10 +1,11 @@
 'use client';
 
 import React from 'react';
+import Image from 'next/image';
 import { PageHeader } from '@/components/PageHeader';
 import { StatsBar } from '@/components/StatsBar';
 import { PROGRAMS, PROGRAM_STATS } from '@/data/content';
-import { DynamicIcon, ArrowRightIcon } from '@/components/Icons';
+import { DynamicIcon, ArrowRightIcon, CheckIcon } from '@/components/Icons';
 import { useModal } from '@/components/ModalContext';
 
 export function ProgramClient() {
@@ -16,8 +17,8 @@ export function ProgramClient() {
       <PageHeader
         eyebrow="Our Program"
         title="A complete path from crisis to independence"
-        text="Every survivor's journey is different. That's why RDS offers six interconnected programs — from an open door on the street to long-term stability."
-        img="/images/hero-community-meeting.jpg"
+        text="Every survivor's journey is different. That's why RDS offers six interconnected programs, from an open door on the street to long-term stability."
+        img="/images/dropin-center-exterior.jpg"
       />
 
       {/* 2. Stats Bar */}
@@ -38,23 +39,17 @@ export function ProgramClient() {
                 }`}
               >
                 {/* Main Program Image */}
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={prog.img}
-                  alt={prog.title}
-                  className="rounded-3xl overflow-hidden shadow-xl h-80 w-full object-cover"
-                />
-                {/* Secondary Inset Image */}
-                {prog.img2 && (
-                  /* eslint-disable-next-line @next/next/no-img-element */
-                  <img
-                    src={prog.img2}
-                    alt=""
-                    className="hidden sm:block absolute -bottom-8 -right-6 w-40 h-32 rounded-2xl overflow-hidden shadow-xl ring-4 ring-sand-50 object-cover"
+                <div className="relative rounded-3xl overflow-hidden shadow-xl h-80 w-full">
+                  <Image
+                    src={prog.img}
+                    alt={prog.title}
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 50vw"
+                    className="object-cover"
                   />
-                )}
+                </div>
                 {/* Floating Icon */}
-                <div className="absolute -top-6 left-6 h-14 w-14 rounded-2xl bg-leaf-600 text-white flex items-center justify-center shadow-xl">
+                <div className="absolute -top-6 left-6 z-10 h-14 w-14 rounded-2xl bg-leaf-600 text-white flex items-center justify-center shadow-xl">
                   <DynamicIcon name={prog.icon} className="h-7 w-7" />
                 </div>
               </div>
@@ -78,17 +73,7 @@ export function ProgramClient() {
                       key={point}
                       className="flex items-center gap-2.5 text-sm text-forest-950/85"
                     >
-                      <svg
-                        className="h-5 w-5 flex-shrink-0 text-leaf-600"
-                        viewBox="0 0 20 20"
-                        fill="currentColor"
-                      >
-                        <path
-                          fillRule="evenodd"
-                          d="M16.7 5.3a1 1 0 010 1.4l-7.4 7.4a1 1 0 01-1.4 0L3.3 9.5a1 1 0 111.4-1.4l3.9 3.9 6.7-6.7a1 1 0 011.4 0z"
-                          clipRule="evenodd"
-                        />
-                      </svg>
+                      <CheckIcon className="h-5 w-5 flex-shrink-0 text-leaf-600" />
                       {point}
                     </div>
                   ))}
@@ -113,7 +98,7 @@ export function ProgramClient() {
             Need help right now? Reach out any time.
           </h2>
           <p className="text-sand-100/85 leading-relaxed mb-8">
-            Our Drop-In Center is open, and our team is ready to listen — free, confidential, no referral required.
+            Our Drop-In Center is open, and our team is ready to listen. Free, confidential, no referral required.
           </p>
           <div className="flex flex-wrap justify-center gap-4">
             <button

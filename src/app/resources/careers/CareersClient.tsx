@@ -2,9 +2,14 @@
 
 import React, { useState } from 'react';
 import { PageHeader } from '@/components/PageHeader';
-import { DynamicIcon, ArrowRightIcon, MailIcon } from '@/components/Icons';
+import { DynamicIcon, ChevronDownIcon, MailIcon } from '@/components/Icons';
 import { useModal } from '@/components/ModalContext';
-import { CAREER_OPENINGS, INTERNSHIP_INFO, ABOUT_VALUES } from '@/data/content';
+import {
+  CAREER_OPENINGS,
+  INTERNSHIP_INFO,
+  ABOUT_VALUES,
+  SITE_CONTACT,
+} from '@/data/content';
 
 export function CareersClient() {
   const { openVolunteerModal } = useModal();
@@ -17,7 +22,8 @@ export function CareersClient() {
         eyebrow="Careers & Opportunities"
         title="Work that matters every single day"
         text="Join a team where your skills, empathy, and commitment make a direct impact on the lives of survivors of human trafficking in Compton."
-        img="/gallery/graduation-12.jpg"
+        img="/images/hero-education.jpg"
+        imgPosition="center 30%"
       />
 
       {/* 2. Why Work at RDS */}
@@ -28,10 +34,10 @@ export function CareersClient() {
               Why RDS
             </p>
             <h2 className="font-display text-3xl sm:text-4xl text-forest-950 mb-5">
-              More than a job — a calling
+              More than a job, a calling
             </h2>
             <p className="text-forest-900/80 leading-relaxed mb-4">
-              At RDS, every team member is part of something larger. We believe in meeting women where they are — with empathy, respect, and the resources they need to build a new life.
+              At RDS, every team member is part of something larger. We believe in meeting women where they are, with empathy, respect, and the resources they need to build a new life.
             </p>
             <p className="text-forest-900/80 leading-relaxed mb-6">
               Our staff culture is rooted in the same values we extend to every woman who walks through our doors: trauma-informed care, whole-person wellness, community partnership, and the belief that every woman deserves a future defined by her own choices.
@@ -65,7 +71,7 @@ export function CareersClient() {
                   <DynamicIcon name={value.icon} className="h-5 w-5" />
                 </div>
                 <h3 className="font-display text-sm text-forest-950 mb-1">{value.title}</h3>
-                <p className="text-xs text-forest-900/60 leading-relaxed">{value.text}</p>
+                <p className="text-xs text-forest-900/70 leading-relaxed">{value.text}</p>
               </div>
             ))}
           </div>
@@ -88,8 +94,9 @@ export function CareersClient() {
           </div>
 
           <div className="space-y-4" data-reveal="2">
-            {CAREER_OPENINGS.map((job) => {
+            {CAREER_OPENINGS.map((job, idx) => {
               const isExpanded = expandedJob === job.title;
+              const panelId = `career-panel-${idx}`;
               return (
                 <div
                   key={job.title}
@@ -98,6 +105,8 @@ export function CareersClient() {
                   {/* Header */}
                   <button
                     type="button"
+                    aria-expanded={isExpanded}
+                    aria-controls={panelId}
                     onClick={() => setExpandedJob(isExpanded ? null : job.title)}
                     className="w-full p-6 sm:p-8 flex items-start justify-between gap-4 text-left cursor-pointer"
                   >
@@ -107,23 +116,19 @@ export function CareersClient() {
                         <span className="inline-block rounded-full bg-leaf-600/15 text-leaf-600 font-bold px-3 py-1">
                           {job.type}
                         </span>
-                        <span className="text-forest-900/50">{job.location}</span>
+                        <span className="text-forest-900/70">{job.location}</span>
                       </div>
                     </div>
-                    <svg
-                      className={`h-5 w-5 text-forest-900/40 flex-shrink-0 mt-1 transition-transform ${isExpanded ? 'rotate-180' : ''}`}
-                      fill="none"
-                      viewBox="0 0 24 24"
-                      stroke="currentColor"
-                      strokeWidth={2.5}
-                    >
-                      <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
-                    </svg>
+                    <ChevronDownIcon
+                      className={`h-5 w-5 text-forest-900/70 flex-shrink-0 mt-1 transition-transform ${
+                        isExpanded ? 'rotate-180' : ''
+                      }`}
+                    />
                   </button>
 
                   {/* Expanded Content */}
                   {isExpanded && (
-                    <div className="px-6 sm:px-8 pb-8 animate-fadeIn">
+                    <div id={panelId} className="px-6 sm:px-8 pb-8 animate-fadeIn">
                       <div className="border-t border-forest-950/10 pt-6">
                         <p className="text-sm text-forest-900/80 leading-relaxed mb-5">
                           {job.description}
@@ -140,7 +145,7 @@ export function CareersClient() {
                           ))}
                         </ul>
                         <a
-                          href={`mailto:Dropin@restorationdiversion.org?subject=Application%20—%20${encodeURIComponent(job.title)}`}
+                          href={`${SITE_CONTACT.emailHref}?subject=Application%3A%20${encodeURIComponent(job.title)}`}
                           className="inline-flex items-center gap-2 rounded-full bg-forest-950 hover:bg-forest-900 text-white font-semibold px-7 py-3 text-sm transition-colors"
                         >
                           <MailIcon className="h-4 w-4" /> Apply via Email
@@ -160,7 +165,7 @@ export function CareersClient() {
         <div className="grid lg:grid-cols-2 gap-14 items-center">
           <div data-reveal="true">
             <p className="uppercase tracking-[0.2em] text-leaf-600 text-xs font-semibold mb-3">
-              Students & Early Career
+              Students &amp; Early Career
             </p>
             <h2 className="font-display text-3xl sm:text-4xl text-forest-950 mb-5">
               {INTERNSHIP_INFO.title}
@@ -169,7 +174,7 @@ export function CareersClient() {
               {INTERNSHIP_INFO.description}
             </p>
             <a
-              href="mailto:Dropin@restorationdiversion.org?subject=Internship%20Inquiry"
+              href={`${SITE_CONTACT.emailHref}?subject=Internship%20Inquiry`}
               className="inline-flex items-center gap-2 rounded-full bg-clay-500 hover:bg-clay-600 text-white font-semibold px-7 py-3 text-sm transition-colors"
             >
               <MailIcon className="h-4 w-4" /> Inquire About Internships

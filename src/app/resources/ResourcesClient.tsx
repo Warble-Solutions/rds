@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { PageHeader } from '@/components/PageHeader';
 import { DynamicIcon, ArrowRightIcon, PhoneIcon, PinIcon, MailIcon } from '@/components/Icons';
 import { useModal } from '@/components/ModalContext';
-import { RESOURCE_LINKS } from '@/data/content';
+import { RESOURCE_LINKS, SITE_CONTACT } from '@/data/content';
 
 export function ResourcesClient() {
   const { openDonateModal, openVolunteerModal } = useModal();
@@ -16,8 +16,9 @@ export function ResourcesClient() {
       <PageHeader
         eyebrow="Resources & Community"
         title="Everything you need in one place"
-        text="From our leadership team and career opportunities to the latest news and community resources — find what you are looking for."
-        img="/gallery/rds-proud-bird-4.jpg"
+        text="From our leadership team and career opportunities to the latest news and community resources, find what you are looking for."
+        img="/gallery/rds-proud-bird-cover.jpg"
+        imgPosition="center 25%"
       />
 
       {/* 2. Hub Cards */}
@@ -27,7 +28,7 @@ export function ResourcesClient() {
             Explore
           </p>
           <h2 className="font-display text-3xl sm:text-4xl text-forest-950">
-            Resources & Information
+            Resources &amp; Information
           </h2>
         </div>
 
@@ -61,7 +62,7 @@ export function ResourcesClient() {
               Quick Access
             </p>
             <h2 className="font-display text-3xl sm:text-4xl text-forest-950">
-              Helpful links & contacts
+              Helpful links &amp; contacts
             </h2>
           </div>
 
@@ -73,12 +74,18 @@ export function ResourcesClient() {
               </div>
               <h3 className="font-display text-lg text-forest-950 mb-2">24/7 Crisis Line</h3>
               <a
-                href="tel:3106174079"
+                href={SITE_CONTACT.helplineHref}
                 className="font-display text-xl font-bold text-forest-950 hover:text-leaf-600 transition-colors block mb-1"
               >
-                (310) 617-4079
+                {SITE_CONTACT.helplineDisplay}
               </a>
-              <p className="text-xs text-forest-900/50">Free · Confidential · Always available</p>
+              <p className="text-xs text-forest-900/70 mb-2">Free · Confidential · Always available</p>
+              <p className="text-xs text-forest-900/75">
+                Office:{' '}
+                <a href={SITE_CONTACT.officeHref} className="font-semibold hover:text-leaf-600 underline transition-colors">
+                  {SITE_CONTACT.officeDisplay}
+                </a>
+              </p>
             </div>
 
             {/* Card 2: Drop-In Center */}
@@ -87,10 +94,15 @@ export function ResourcesClient() {
                 <PinIcon className="h-6 w-6" />
               </div>
               <h3 className="font-display text-lg text-forest-950 mb-2">Drop-In Center</h3>
-              <p className="text-sm text-forest-900/80 mb-1">
-                208 N. Long Beach Blvd, Compton, CA 90221
-              </p>
-              <p className="text-xs text-forest-900/50">Mon – Fri · 9 AM – 5 PM · Walk-in</p>
+              <a
+                href={SITE_CONTACT.mapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-sm text-forest-900/85 hover:text-leaf-600 hover:underline transition-colors block mb-1"
+              >
+                {SITE_CONTACT.fullAddress}
+              </a>
+              <p className="text-xs text-forest-900/70">{SITE_CONTACT.hoursShort} · Walk-in</p>
             </div>
 
             {/* Card 3: Email */}
@@ -100,12 +112,13 @@ export function ResourcesClient() {
               </div>
               <h3 className="font-display text-lg text-forest-950 mb-2">Email Us</h3>
               <a
-                href="mailto:Dropin@restorationdiversion.org"
-                className="text-sm font-semibold text-forest-950 hover:text-leaf-600 transition-colors break-all block mb-1"
+                href={SITE_CONTACT.emailHref}
+                className="inline-flex items-center gap-1 text-sm font-semibold text-leaf-600 hover:text-forest-950 transition-colors mb-1"
               >
-                Dropin@restorationdiversion.org
+                Send Email <ArrowRightIcon className="h-3.5 w-3.5" />
               </a>
-              <p className="text-xs text-forest-900/50">Responded within 1 business day</p>
+              <p className="text-xs text-forest-900/75 break-all mb-1">{SITE_CONTACT.email}</p>
+              <p className="text-xs text-forest-900/70">Responded within 1 business day</p>
             </div>
 
             {/* Card 4: Get Involved */}

@@ -3,7 +3,7 @@
 import React from 'react';
 import { PageHeader } from '@/components/PageHeader';
 import { StatsBar } from '@/components/StatsBar';
-import { DynamicIcon, ArrowRightIcon } from '@/components/Icons';
+import { DynamicIcon, ArrowRightIcon, QuoteIcon } from '@/components/Icons';
 import { useModal } from '@/components/ModalContext';
 import {
   DONATE_IMPACT_STATS,
@@ -12,6 +12,7 @@ import {
   DONOR_TESTIMONIALS,
   FUND_ALLOCATION,
   HOME_STATS,
+  SITE_CONTACT,
 } from '@/data/content';
 
 export function DonateClient() {
@@ -46,25 +47,28 @@ export function DonateClient() {
 
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6" data-reveal="2">
           {DONATE_TIERS.map((tier) => (
-            <div
+            <button
               key={tier.amount}
-              className="bg-white rounded-3xl p-8 shadow-lg border border-forest-950/5 hover:-translate-y-1 transition-all group cursor-pointer"
+              type="button"
+              className="bg-white rounded-3xl p-8 shadow-lg border border-forest-950/5 hover:-translate-y-1 transition-all group cursor-pointer text-left flex flex-col justify-between"
               onClick={() => openDonateModal(tier.amount)}
             >
-              <div className="h-14 w-14 rounded-2xl bg-leaf-600/10 text-leaf-600 flex items-center justify-center mb-5">
-                <DynamicIcon name={tier.icon} className="h-7 w-7" />
+              <div>
+                <div className="h-14 w-14 rounded-2xl bg-leaf-600/10 text-leaf-600 flex items-center justify-center mb-5">
+                  <DynamicIcon name={tier.icon} className="h-7 w-7" />
+                </div>
+                <div className="flex items-baseline gap-1.5 mb-1">
+                  <span className="font-display text-3xl text-forest-950">${tier.amount}</span>
+                </div>
+                <h3 className="font-display text-lg text-forest-950 mb-3">{tier.title}</h3>
+                <p className="text-sm text-forest-900/75 leading-relaxed mb-5">
+                  {tier.impact}
+                </p>
               </div>
-              <div className="flex items-baseline gap-1.5 mb-1">
-                <span className="font-display text-3xl text-forest-950">${tier.amount}</span>
-              </div>
-              <h3 className="font-display text-lg text-forest-950 mb-3">{tier.title}</h3>
-              <p className="text-sm text-forest-900/75 leading-relaxed mb-5">
-                {tier.impact}
-              </p>
               <span className="inline-flex items-center gap-1.5 text-xs font-bold text-leaf-600 group-hover:text-forest-950 transition-colors">
                 Give ${tier.amount} <ArrowRightIcon className="h-3.5 w-3.5 group-hover:translate-x-1 transition-transform" />
               </span>
-            </div>
+            </button>
           ))}
         </div>
 
@@ -77,14 +81,18 @@ export function DonateClient() {
           >
             Make a Donation or Pledge
           </button>
-          <p className="text-xs text-forest-900/60 mt-3">
-            To coordinate a direct gift, wire transfer, or in-kind support, call us at{' '}
-            <a href="tel:3106174079" className="font-semibold text-leaf-600 underline">
-              (310) 617-4079
+          <p className="text-xs text-forest-900/70 mt-3 max-w-xl mx-auto leading-relaxed">
+            To coordinate a direct gift, check, wire transfer, or in-kind support, call our office at{' '}
+            <a href={SITE_CONTACT.officeHref} className="font-semibold text-leaf-600 underline">
+              {SITE_CONTACT.officeDisplay}
             </a>{' '}
-            or email{' '}
-            <a href="mailto:Dropin@restorationdiversion.org" className="font-semibold text-leaf-600 underline">
-              Dropin@restorationdiversion.org
+            (24/7 Helpline:{' '}
+            <a href={SITE_CONTACT.helplineHref} className="font-semibold text-leaf-600 underline">
+              {SITE_CONTACT.helplineDisplay}
+            </a>
+            ) or email{' '}
+            <a href={SITE_CONTACT.emailHref} className="font-semibold text-leaf-600 underline">
+              {SITE_CONTACT.email}
             </a>
           </p>
         </div>
@@ -132,7 +140,7 @@ export function DonateClient() {
               Where your gift goes
             </h2>
             <p className="text-forest-900/80 leading-relaxed mb-8">
-              RDS is committed to responsible stewardship. The vast majority of every dollar goes directly to programs and services that reach survivors — not overhead.
+              RDS is committed to responsible stewardship. The vast majority of every dollar goes directly to programs and services that reach survivors, not overhead.
             </p>
 
             {/* Fund allocation bars */}
@@ -141,7 +149,7 @@ export function DonateClient() {
                 <div key={fund.label}>
                   <div className="flex items-center justify-between text-sm mb-1.5">
                     <span className="font-semibold text-forest-950">{fund.label}</span>
-                    <span className="text-forest-900/60 font-bold">{fund.percentage}%</span>
+                    <span className="text-forest-900/70 font-bold">{fund.percentage}%</span>
                   </div>
                   <div className="h-3 bg-sand-100 rounded-full overflow-hidden">
                     <div
@@ -196,15 +204,13 @@ export function DonateClient() {
                 key={donor.name}
                 className="bg-white rounded-3xl p-8 shadow-sm border border-forest-950/5"
               >
-                <svg className="h-8 w-8 text-leaf-600/30 mb-4" fill="currentColor" viewBox="0 0 24 24">
-                  <path d="M11 7H7a4 4 0 00-4 4v1h4v5H3v-6a6 6 0 016-6h2v2zm10 0h-4a4 4 0 00-4 4v1h4v5h-4v-6a6 6 0 016-6h2v2z" />
-                </svg>
+                <QuoteIcon className="h-8 w-8 text-leaf-600/30 mb-4" />
                 <p className="text-forest-900/85 leading-relaxed mb-5 italic text-sm">
                   &ldquo;{donor.quote}&rdquo;
                 </p>
                 <div>
                   <p className="font-semibold text-forest-950 text-sm">{donor.name}</p>
-                  <p className="text-xs text-forest-900/50">{donor.role}</p>
+                  <p className="text-xs text-forest-900/70">{donor.role}</p>
                 </div>
               </div>
             ))}
@@ -252,7 +258,7 @@ export function DonateClient() {
                 Tax-Deductible Giving
               </p>
               <h3 className="font-display text-xl text-forest-950 mb-3">
-                Restoration Diversion Services is a 501(c)(3) nonprofit organization.
+                {SITE_CONTACT.orgName} is a 501(c)(3) nonprofit organization.
               </h3>
               <p className="text-sm text-forest-900/75 leading-relaxed">
                 All monetary donations are tax-deductible to the extent allowed by law. You will receive an email receipt and a year-end tax acknowledgment letter for your records.
@@ -261,23 +267,37 @@ export function DonateClient() {
             <div className="space-y-3 text-sm text-forest-900/80">
               <div className="flex items-start gap-3">
                 <span className="h-2 w-2 rounded-full bg-leaf-600 mt-1.5 flex-shrink-0" />
-                <span><strong className="text-forest-950">Organization:</strong> Restoration Diversion Services (RDS)</span>
+                <span><strong className="text-forest-950">Organization:</strong> {SITE_CONTACT.orgName} (RDS)</span>
               </div>
               <div className="flex items-start gap-3">
                 <span className="h-2 w-2 rounded-full bg-leaf-600 mt-1.5 flex-shrink-0" />
-                <span><strong className="text-forest-950">Address:</strong> 208 N. Long Beach Blvd, Compton, CA 90221</span>
+                <span><strong className="text-forest-950">Address:</strong> {SITE_CONTACT.fullAddress}</span>
               </div>
               <div className="flex items-start gap-3">
                 <span className="h-2 w-2 rounded-full bg-leaf-600 mt-1.5 flex-shrink-0" />
-                <span><strong className="text-forest-950">Phone:</strong> (310) 617-4079</span>
+                <span>
+                  <strong className="text-forest-950">Office:</strong>{' '}
+                  <a href={SITE_CONTACT.officeHref} className="hover:text-leaf-600 underline transition-colors">
+                    {SITE_CONTACT.officeDisplay}
+                  </a>{' '}
+                  · <strong className="text-forest-950">24/7 Helpline:</strong>{' '}
+                  <a href={SITE_CONTACT.helplineHref} className="hover:text-leaf-600 underline transition-colors">
+                    {SITE_CONTACT.helplineDisplay}
+                  </a>
+                </span>
               </div>
               <div className="flex items-start gap-3">
                 <span className="h-2 w-2 rounded-full bg-leaf-600 mt-1.5 flex-shrink-0" />
-                <span><strong className="text-forest-950">Email:</strong> Dropin@restorationdiversion.org</span>
+                <span>
+                  <strong className="text-forest-950">Email:</strong>{' '}
+                  <a href={SITE_CONTACT.emailHref} className="hover:text-leaf-600 underline transition-colors">
+                    {SITE_CONTACT.email}
+                  </a>
+                </span>
               </div>
               <div className="flex items-start gap-3">
                 <span className="h-2 w-2 rounded-full bg-leaf-600 mt-1.5 flex-shrink-0" />
-                <span><strong className="text-forest-950">Checks:</strong> Make payable to &quot;Restoration Diversion Services&quot; and mail to our address above.</span>
+                <span><strong className="text-forest-950">Checks:</strong> Make payable to &quot;{SITE_CONTACT.orgName}&quot; and mail to our address above.</span>
               </div>
             </div>
           </div>

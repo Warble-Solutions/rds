@@ -1,6 +1,7 @@
 'use client';
 
-import React from 'react';
+import React, { useState } from 'react';
+import Image from 'next/image';
 import { PageHeader } from '@/components/PageHeader';
 import { StatsBar } from '@/components/StatsBar';
 import {
@@ -8,12 +9,50 @@ import {
   FEATURED_STORY,
   SURVIVOR_STORIES,
   BEHIND_STORY_STEPS,
+  SITE_CONTACT,
+  type SurvivorStory,
 } from '@/data/content';
-import { DynamicIcon, ArrowRightIcon } from '@/components/Icons';
+import { DynamicIcon, ArrowRightIcon, CheckIcon, QuoteIcon } from '@/components/Icons';
 import { useModal } from '@/components/ModalContext';
 
+function StoryCard({ story }: { story: SurvivorStory }) {
+  const [expanded, setExpanded] = useState(false);
+  const [first, ...rest] = story.paragraphs;
+  const contentId = `${story.id.replace(/\s+/g, '-').toLowerCase()}-content`;
+
+  return (
+    <article
+      className="bg-white rounded-3xl p-8 sm:p-10 shadow-sm border border-forest-950/10"
+      data-reveal="true"
+    >
+      <p className="uppercase tracking-[0.15em] text-leaf-600 text-xs font-semibold mb-3">
+        {story.id}
+      </p>
+      <h3 className="font-display text-2xl sm:text-3xl text-forest-950 leading-snug italic mb-6">
+        &ldquo;{story.quote}&rdquo;
+      </h3>
+      <div id={contentId} className="space-y-4 text-forest-900/80 leading-relaxed">
+        <p>{first}</p>
+        {expanded && rest.map((paragraph, idx) => <p key={idx}>{paragraph}</p>)}
+      </div>
+      {rest.length > 0 && (
+        <button
+          type="button"
+          onClick={() => setExpanded((v) => !v)}
+          aria-expanded={expanded}
+          aria-controls={contentId}
+          className="mt-6 text-sm font-semibold text-leaf-600 hover:text-forest-950 inline-flex items-center gap-1 cursor-pointer"
+        >
+          {expanded ? 'Show less' : 'Read her full story'}
+          <ArrowRightIcon className={`h-4 w-4 transition-transform ${expanded ? '-rotate-90' : 'rotate-90'}`} />
+        </button>
+      )}
+    </article>
+  );
+}
+
 export function StoriesClient() {
-  const { openContactModal, openDonateModal, openStoryModal } = useModal();
+  const { openContactModal, openDonateModal } = useModal();
 
   return (
     <div>
@@ -21,8 +60,9 @@ export function StoriesClient() {
       <PageHeader
         eyebrow="Survivors' Stories"
         title="Voices of resilience"
-        text="Every survivor's story is their own. Shared with permission and care, these reflections honor the courage it takes to walk toward freedom — names and identifying details have been changed to protect privacy."
+        text="Every survivor's story is her own. Shared with permission and care, these stories honor the courage it takes to walk toward freedom. Names and identifying details are withheld to protect privacy."
         img="/images/hero-empowerment.jpg"
+        imgPosition="center 25%"
       />
 
       {/* 2. Stats Bar */}
@@ -40,12 +80,13 @@ export function StoriesClient() {
           className="grid lg:grid-cols-2 gap-12 items-stretch"
           data-reveal="true"
         >
-          <div className="relative rounded-3xl overflow-hidden shadow-xl min-h-80">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
+          <div className="relative rounded-3xl overflow-hidden shadow-xl aspect-[16/10] lg:aspect-auto lg:min-h-80">
+            <Image
               src={FEATURED_STORY.img}
-              alt=""
-              className="absolute inset-0 w-full h-full object-cover"
+              alt={FEATURED_STORY.name}
+              fill
+              sizes="(max-width: 1024px) 100vw, 50vw"
+              className="object-cover object-[center_25%]"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-forest-950/80 to-transparent" />
             <div className="absolute bottom-0 p-8">
@@ -59,13 +100,7 @@ export function StoriesClient() {
           </div>
 
           <div className="flex flex-col justify-center">
-            <svg
-              className="h-9 w-9 text-leaf-600 mb-4"
-              viewBox="0 0 24 24"
-              fill="currentColor"
-            >
-              <path d="M7 7c-2.8 0-5 2.2-5 5v5h5v-5H5c0-1.1.9-2 2-2V7zm10 0c-2.8 0-5 2.2-5 5v5h5v-5h-2c0-1.1.9-2 2-2V7z" />
-            </svg>
+            <QuoteIcon className="h-9 w-9 text-leaf-600 mb-4" />
             <p className="font-display text-2xl sm:text-3xl text-forest-950 leading-snug italic mb-6">
               &ldquo;{FEATURED_STORY.quote}&rdquo;
             </p>
@@ -78,17 +113,7 @@ export function StoriesClient() {
                   key={milestone}
                   className="flex items-center gap-2.5 text-sm text-forest-950/85"
                 >
-                  <svg
-                    className="h-5 w-5 flex-shrink-0 text-leaf-600"
-                    viewBox="0 0 20 20"
-                    fill="currentColor"
-                  >
-                    <path
-                      fillRule="evenodd"
-                      d="M16.7 5.3a1 1 0 010 1.4l-7.4 7.4a1 1 0 01-1.4 0L3.3 9.5a1 1 0 111.4-1.4l3.9 3.9 6.7-6.7a1 1 0 011.4 0z"
-                      clipRule="evenodd"
-                    />
-                  </svg>
+                  <CheckIcon className="h-5 w-5 flex-shrink-0 text-leaf-600" />
                   {milestone}
                 </div>
               ))}
@@ -106,37 +131,44 @@ export function StoriesClient() {
         </div>
       </section>
 
-      {/* 4. Voices of the Sisterhood */}
-      <section className="bg-sand-100 py-20">
-        <div className="mx-auto max-w-4xl px-5 sm:px-8">
-          <div className="bg-white rounded-3xl p-10 sm:p-14 shadow-sm border border-forest-950/10 text-center" data-reveal="true">
+      {/* 4. Survivors' Stories (carried over from the original RDS website) */}
+      <section id="survivor-stories" className="bg-sand-100 py-20">
+        <div className="mx-auto max-w-5xl px-5 sm:px-8">
+          <div className="text-center max-w-2xl mx-auto mb-12" data-reveal="true">
             <div className="h-16 w-16 mx-auto rounded-2xl bg-leaf-600/10 text-leaf-600 flex items-center justify-center mb-6">
               <DynamicIcon name="heartShield" className="h-8 w-8" />
             </div>
             <p className="uppercase tracking-[0.2em] text-leaf-600 text-xs font-semibold mb-3">
-              Sisterhood Voices
+              In Their Own Words
             </p>
             <h2 className="font-display text-3xl sm:text-4xl text-forest-950 mb-4">
-              Honoring Every Survivor&apos;s Journey
+              Survivors&apos; Stories
             </h2>
-            <p className="text-forest-900/80 leading-relaxed max-w-2xl mx-auto mb-8 text-base">
-              At Restoration Diversion Services, our participants&apos; personal stories and privacy are held with absolute reverence, safety, and trauma-informed care. Authentic reflections and testimonies approved by participants and Sisterhood graduates will be published here with their full consent.
+            <p className="text-forest-900/80 leading-relaxed">
+              These are the words of women RDS has walked alongside. Each story is shared with permission, and names are withheld to protect their privacy.
             </p>
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-              <a
-                href="tel:3106174079"
-                className="rounded-full bg-leaf-600 hover:bg-leaf-700 text-white font-semibold px-8 py-3.5 text-sm transition-all shadow-md inline-flex items-center gap-2"
-              >
-                24/7 Helpline: (310) 617-4079
-              </a>
-              <button
-                type="button"
-                onClick={() => openContactModal('Supportive Services')}
-                className="rounded-full border border-forest-950/15 hover:border-forest-950 text-forest-950 font-semibold px-8 py-3.5 text-sm transition-colors cursor-pointer"
-              >
-                Connect With Our Team
-              </button>
-            </div>
+          </div>
+
+          <div className="space-y-6">
+            {SURVIVOR_STORIES.map((story) => (
+              <StoryCard key={story.id} story={story} />
+            ))}
+          </div>
+
+          <div className="mt-12 flex flex-col sm:flex-row items-center justify-center gap-4" data-reveal="true">
+            <a
+              href={SITE_CONTACT.helplineHref}
+              className="rounded-full bg-leaf-600 hover:bg-leaf-700 text-white font-semibold px-8 py-3.5 text-sm transition-all shadow-md inline-flex items-center gap-2"
+            >
+              24/7 Helpline: {SITE_CONTACT.helplineDisplay}
+            </a>
+            <button
+              type="button"
+              onClick={() => openContactModal('Supportive Services')}
+              className="rounded-full border border-forest-950/15 hover:border-forest-950 text-forest-950 font-semibold px-8 py-3.5 text-sm transition-colors cursor-pointer"
+            >
+              Connect With Our Team
+            </button>
           </div>
         </div>
       </section>
@@ -178,27 +210,28 @@ export function StoriesClient() {
       {/* 6. Composite Disclaimer */}
       <section className="mx-auto max-w-3xl px-5 sm:px-8 pb-16 text-center">
         <p
-          className="text-sm text-forest-900/60 leading-relaxed italic"
+          className="text-sm text-forest-900/70 leading-relaxed italic"
           data-reveal="true"
         >
-          These reflections are composites shared with survivor consent. Names, images, and details have been changed to protect identity while honoring each journey truthfully.
+          Stories are shared with each survivor&apos;s consent. Names and identifying details are withheld to protect their privacy and safety.
         </p>
       </section>
 
       {/* 7. Bottom CTA */}
       <section className="relative bg-forest-950 text-sand-50 py-20 overflow-hidden">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
+        <Image
           src="/images/hero-sisterhood.jpg"
           alt=""
-          className="absolute inset-0 w-full h-full object-cover opacity-15"
+          fill
+          sizes="100vw"
+          className="object-cover opacity-15"
         />
         <div className="relative mx-auto max-w-3xl px-5 sm:px-8 text-center">
           <h2 className="font-display text-3xl sm:text-4xl mb-5">
             Your story could be next.
           </h2>
           <p className="text-sand-100/85 leading-relaxed mb-8">
-            If you or someone you know needs support, RDS is here — confidentially, without judgment, whenever you&apos;re ready.
+            If you or someone you know needs support, RDS is here, confidentially, without judgment, whenever you&apos;re ready.
           </p>
           <div className="flex flex-wrap justify-center gap-4">
             <button

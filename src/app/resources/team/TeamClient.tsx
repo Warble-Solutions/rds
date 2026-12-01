@@ -1,12 +1,18 @@
 'use client';
 
 import React from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 import { PageHeader } from '@/components/PageHeader';
-import { ArrowRightIcon } from '@/components/Icons';
+import { ArrowRightIcon, DynamicIcon } from '@/components/Icons';
 import { useModal } from '@/components/ModalContext';
-import { TEAM_MEMBERS, PARTNERS, ABOUT_VALUES } from '@/data/content';
-import { DynamicIcon } from '@/components/Icons';
+import {
+  TEAM_MEMBERS,
+  BOARD_MEMBERS,
+  PARTNERS,
+  ABOUT_VALUES,
+  SITE_CONTACT,
+} from '@/data/content';
 
 export function TeamClient() {
   const { openTeamModal, openVolunteerModal } = useModal();
@@ -18,7 +24,8 @@ export function TeamClient() {
         eyebrow="Our Team"
         title="The people behind the mission"
         text="Meet the advocates, leaders, and community builders who dedicate their lives to standing with survivors of human trafficking in Compton."
-        img="/images/hero-team.jpg"
+        img="/gallery/graduation-1.jpg"
+        imgPosition="center 25%"
       />
 
       {/* 2. Leadership Grid */}
@@ -35,44 +42,75 @@ export function TeamClient() {
           </p>
         </div>
 
-        <div className="grid md:grid-cols-3 gap-8" data-reveal="2">
-          {TEAM_MEMBERS.map((member) => (
-            <div
-              key={member.name}
-              className="group bg-white rounded-3xl overflow-hidden shadow-lg border border-forest-950/5 hover:-translate-y-1 transition-all cursor-pointer"
-              onClick={() =>
-                openTeamModal({
-                  name: member.name,
-                  role: member.role,
-                  img: member.img,
-                  bio: member.bio,
-                })
-              }
-            >
-              {/* Photo */}
-              <div className="aspect-[4/3] overflow-hidden bg-sand-100">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={member.img}
-                  alt={member.name}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                />
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6" data-reveal="2">
+          {TEAM_MEMBERS.map((member) => {
+            const hasBio = Boolean(member.bio);
+            const open = () =>
+              openTeamModal({
+                name: member.name,
+                role: member.role,
+                img: member.img,
+                bio: member.bio,
+              });
+
+            const cardContent = (
+              <>
+                {/* Photo: every headshot uses the same 4:5 frame */}
+                <div className="relative aspect-[4/5] w-full overflow-hidden bg-sand-100">
+                  <Image
+                    src={member.img}
+                    alt={member.name}
+                    fill
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                    className={`object-cover object-top transition-transform duration-500 ${
+                      hasBio ? 'group-hover:scale-105' : ''
+                    }`}
+                  />
+                </div>
+                {/* Info */}
+                <div className="p-6">
+                  <h3 className="font-display text-xl text-forest-950 mb-1">{member.name}</h3>
+                  {member.role && (
+                    <p className="text-xs font-semibold text-leaf-600 uppercase tracking-wider mb-3">
+                      {member.role}
+                    </p>
+                  )}
+                  {hasBio && (
+                    <>
+                      <p className="text-sm text-forest-900/75 leading-relaxed mb-4 line-clamp-3">
+                        {member.bio}
+                      </p>
+                      <span className="inline-flex items-center gap-1.5 text-xs font-bold text-leaf-600 group-hover:text-forest-950 transition-colors">
+                        Read Full Bio <ArrowRightIcon className="h-3.5 w-3.5 group-hover:translate-x-1 transition-transform" />
+                      </span>
+                    </>
+                  )}
+                </div>
+              </>
+            );
+
+            if (hasBio) {
+              return (
+                <button
+                  key={member.name}
+                  type="button"
+                  onClick={open}
+                  className="group bg-white rounded-3xl overflow-hidden shadow-lg border border-forest-950/5 transition-all hover:-translate-y-1 cursor-pointer text-left flex flex-col w-full"
+                >
+                  {cardContent}
+                </button>
+              );
+            }
+
+            return (
+              <div
+                key={member.name}
+                className="bg-white rounded-3xl overflow-hidden shadow-lg border border-forest-950/5 transition-all flex flex-col"
+              >
+                {cardContent}
               </div>
-              {/* Info */}
-              <div className="p-6 sm:p-8">
-                <h3 className="font-display text-xl text-forest-950 mb-1">{member.name}</h3>
-                <p className="text-xs font-semibold text-leaf-600 uppercase tracking-wider mb-3">
-                  {member.role}
-                </p>
-                <p className="text-sm text-forest-900/75 leading-relaxed mb-4 line-clamp-3">
-                  {member.bio}
-                </p>
-                <span className="inline-flex items-center gap-1.5 text-xs font-bold text-leaf-600 group-hover:text-forest-950 transition-colors">
-                  Read Full Bio <ArrowRightIcon className="h-3.5 w-3.5 group-hover:translate-x-1 transition-transform" />
-                </span>
-              </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </section>
 
@@ -134,20 +172,54 @@ export function TeamClient() {
         </div>
       </section>
 
-      {/* 5. Board Section */}
-      <section className="bg-forest-950 py-20 text-center">
-        <div className="mx-auto max-w-3xl px-5 sm:px-8" data-reveal="true">
-          <p className="uppercase tracking-[0.2em] text-olive-400 text-xs font-semibold mb-4">
-            Governance
-          </p>
-          <h2 className="font-display text-3xl sm:text-4xl text-white mb-5">
-            Board of Directors
-          </h2>
-          <p className="text-sand-100/75 leading-relaxed text-sm sm:text-base mb-8">
-            RDS is governed by a volunteer Board of Directors who provide strategic oversight, fiduciary stewardship, and community accountability. Board members bring expertise in law, social work, education, faith leadership, and public policy.
-          </p>
-          <p className="text-sand-100/50 text-xs">
-            For board inquiries, contact us at Dropin@restorationdiversion.org
+      {/* 5. Board of Directors */}
+      <section className="bg-forest-950 py-20">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8">
+          <div className="text-center max-w-3xl mx-auto mb-14" data-reveal="true">
+            <p className="uppercase tracking-[0.2em] text-olive-400 text-xs font-semibold mb-4">
+              Governance
+            </p>
+            <h2 className="font-display text-3xl sm:text-4xl text-white mb-5">
+              Board of Directors
+            </h2>
+            <p className="text-sand-100/75 leading-relaxed text-sm sm:text-base">
+              RDS is governed by a volunteer Board of Directors who provide strategic oversight, fiduciary stewardship, and community accountability.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-5" data-reveal="2">
+            {BOARD_MEMBERS.map((member) => (
+              <div
+                key={member.name}
+                className="bg-white/5 rounded-3xl overflow-hidden border border-white/10"
+              >
+                <div className="relative aspect-[4/5] w-full overflow-hidden bg-sand-100">
+                  <Image
+                    src={member.img}
+                    alt={member.name}
+                    fill
+                    sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 20vw"
+                    className="object-cover object-top"
+                  />
+                </div>
+                <div className="p-5 text-center">
+                  <h3 className="font-display text-lg text-white leading-snug">{member.name}</h3>
+                  <p className="text-xs font-semibold text-olive-400 uppercase tracking-wider mt-1">
+                    {member.role}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <p className="text-sand-100/75 text-xs text-center mt-10">
+            For board inquiries, contact us at{' '}
+            <a
+              href={SITE_CONTACT.emailHref}
+              className="text-olive-400 hover:underline font-semibold"
+            >
+              {SITE_CONTACT.email}
+            </a>
           </p>
         </div>
       </section>
