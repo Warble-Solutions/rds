@@ -1,15 +1,23 @@
 @import "tailwindcss";
 
 @theme {
+  --color-olive-300: #b5cf78;
   --color-olive-400: #8fae4a;
+  --color-olive-500: #7ea03b;
+  --color-olive-600: #557324;
+  --color-olive-700: #3f5719;
   --color-forest-950: #0f1f14;
   --color-forest-900: #16301f;
   --color-forest-800: #1f4429;
+  --color-forest-700: #2b5b38;
   --color-leaf-600: #4d7c3f;
-  --color-sand-100: #f6f3ea;
+  --color-leaf-700: #3b6130;
   --color-sand-50: #fbf9f3;
-  --color-clay-500: #b5652f;
-  --color-clay-600: #9a5327;
+  --color-sand-100: #f6f3ea;
+  --color-sand-200: #eae3d2;
+  --color-sand-400: #bfb59b;
+  --color-clay-500: #a65826;
+  --color-clay-600: #8c481e;
   --font-sans: var(--font-plus-jakarta), system-ui, sans-serif;
   --font-display: var(--font-playfair), Georgia, serif;
 }
@@ -25,8 +33,13 @@ body {
   margin: 0;
 }
 
-.font-display {
-  font-family: var(--font-display);
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
 ::selection {
@@ -55,6 +68,10 @@ body {
 
 [data-reveal="4"] {
   transition-delay: 0.3s;
+}
+
+[data-reveal="5"] {
+  transition-delay: 0.4s;
 }
 
 @keyframes kenburns {
@@ -112,4 +129,3 @@ body {
     animation: none;
   }
 }
-

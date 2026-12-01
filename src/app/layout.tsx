@@ -4,6 +4,7 @@ import './globals.css';
 import { Navbar } from '@/components/Navbar';
 import { Footer } from '@/components/Footer';
 import { ScrollReveal } from '@/components/ScrollReveal';
+import { ModalProvider } from '@/components/ModalContext';
 
 const plusJakarta = Plus_Jakarta_Sans({
   subsets: ['latin'],
@@ -24,11 +25,14 @@ export const metadata: Metadata = {
   description:
     'Restoration Diversion Services helps victims and survivors of human trafficking rebuild lives of dignity and resilience through trauma-informed, holistic care in Compton, CA.',
   icons: {
-    icon: '/favicon.svg',
+    icon: [
+      { url: '/favicon.svg', type: 'image/svg+xml' },
+      { url: '/favicon-64.png', sizes: '64x64', type: 'image/png' },
+      { url: '/favicon-32.png', sizes: '32x32', type: 'image/png' },
+    ],
+    apple: '/apple-touch-icon.png',
   },
 };
-
-import { ModalProvider } from '@/components/ModalContext';
 
 export default function RootLayout({
   children,
