@@ -12,40 +12,6 @@ const strokeBase = {
   strokeLinejoin: 'round' as const,
 };
 
-export function RdsLogo({ className = 'h-14 w-auto', variant = 'full' }: { className?: string; variant?: 'full' | 'simple' }) {
-  const person = (x: number, pathD: string) => (
-    <g transform={`translate(${x},0)`} key={x}>
-      <path d="M-16 78 Q-16 40 0 40 Q16 40 16 78 L14 100 L-14 100 Z" fill="#1c1c1c" />
-      <circle cx="0" cy="18" r="17" fill="#f2c9a0" />
-      <path d={pathD} fill="#161616" />
-      <rect x="-15" y="70" width="30" height="34" rx="6" fill="#161616" />
-      <text x="0" y="90" textAnchor="middle" fontSize="9" fontWeight="700" fill="#4d7c3f" fontFamily="Inter, sans-serif">
-        RDS
-      </text>
-    </g>
-  );
-
-  return (
-    <svg viewBox="0 0 400 230" className={className} role="img" aria-label="Restoration Diversion Services logo">
-      {variant === 'full' && <rect x="0" y="0" width="400" height="230" fill="#6b9b1f" opacity="0" />}
-      <g transform="translate(70,0) scale(0.85)">
-        <path d="M100 130 C100 90 110 60 100 20 C95 5 105 -5 100 -14" stroke="#161616" strokeWidth="10" fill="none" strokeLinecap="round" />
-        <ellipse cx="100" cy="-20" rx="95" ry="70" fill="#161616" />
-        <ellipse cx="40" cy="10" rx="55" ry="40" fill="#161616" />
-        <ellipse cx="165" cy="15" rx="55" ry="40" fill="#161616" />
-        <ellipse cx="100" cy="55" rx="70" ry="35" fill="#161616" />
-      </g>
-      <g transform="translate(30,132)">
-        {person(0, 'M-17 5 Q-17 -18 0 -18 Q17 -18 17 5 L17 22 Q10 8 0 12 Q-10 8 -17 22 Z')}
-        {person(76, 'M-17 2 Q-17 -20 0 -20 Q17 -20 17 2 L17 8 Q0 -2 -17 8 Z')}
-        {person(152, 'M-19 6 Q-24 -22 0 -24 Q24 -22 19 6 L20 30 Q10 10 0 16 Q-10 10 -20 30 Z')}
-        {person(228, 'M-17 4 Q-17 -19 0 -19 Q17 -19 17 4 L17 16 Q0 6 -17 16 Z')}
-        {person(304, 'M-18 8 Q-22 -20 0 -22 Q22 -20 18 8 L19 26 Q9 10 0 14 Q-9 10 -19 26 Z')}
-      </g>
-    </svg>
-  );
-}
-
 export function HomeHeartIcon(props: IconProps) {
   return (
     <svg viewBox="0 0 24 24" {...strokeBase} {...props}>
@@ -200,8 +166,66 @@ export function BookIcon(props: IconProps) {
 
 export function ArrowRightIcon(props: IconProps) {
   return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" {...props}>
       <path d="M5 12h14M12 5l7 7-7 7" />
+    </svg>
+  );
+}
+
+export function CheckIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.5} strokeLinecap="round" strokeLinejoin="round" {...props}>
+      <path d="M5 13l4 4L19 7" />
+    </svg>
+  );
+}
+
+export function CloseIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" {...props}>
+      <path d="M6 18L18 6M6 6l12 12" />
+    </svg>
+  );
+}
+
+export function ChevronDownIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.5} strokeLinecap="round" strokeLinejoin="round" {...props}>
+      <path d="M19 9l-7 7-7-7" />
+    </svg>
+  );
+}
+
+export function ChevronLeftIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" {...props}>
+      <path d="M15 19l-7-7 7-7" />
+    </svg>
+  );
+}
+
+export function ChevronRightIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" {...props}>
+      <path d="M9 5l7 7-7 7" />
+    </svg>
+  );
+}
+
+export function QuoteIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" {...props}>
+      <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z" />
+    </svg>
+  );
+}
+
+export function InstagramIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" {...strokeBase} {...props}>
+      <rect x="3" y="3" width="18" height="18" rx="5" />
+      <circle cx="12" cy="12" r="4" />
+      <circle cx="17.2" cy="6.8" r="0.8" fill="currentColor" stroke="none" />
     </svg>
   );
 }
@@ -224,10 +248,6 @@ export function DynamicIcon({ name, className }: { name: string; className?: str
       return <FlagIcon className={className} />;
     case 'plant':
       return <PlantIcon className={className} />;
-    case 'target':
-      return <TargetIcon className={className} />;
-    case 'eye':
-      return <EyeIcon className={className} />;
     case 'heartHand':
       return <HeartHandIcon className={className} />;
     case 'homeHeart':
