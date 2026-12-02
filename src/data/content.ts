@@ -78,11 +78,18 @@ export interface StatItem {
   label: string;
 }
 
+const IMPACT_METRICS = {
+  survivorsServed: '250',
+  totalVisits: '1,065',
+  monthlyWalkIns: '89',
+  exitsOrRescues: '36',
+} as const;
+
 export const HOME_STATS: StatItem[] = [
-  { value: '233+', label: 'Unduplicated survivors served' },
-  { value: '905+', label: 'Total participant visits' },
-  { value: '120', label: 'Walk-in visits per month' },
-  { value: '28', label: 'Exits or rescues from trafficking' },
+  { value: IMPACT_METRICS.survivorsServed, label: 'Unduplicated survivors served' },
+  { value: IMPACT_METRICS.totalVisits, label: 'Total participant visits' },
+  { value: IMPACT_METRICS.monthlyWalkIns, label: 'Walk-in visits per month' },
+  { value: IMPACT_METRICS.exitsOrRescues, label: 'Exits or rescues from trafficking' },
 ];
 
 export const HOME_VALUES = [
@@ -254,16 +261,16 @@ export const VOLUNTEER_AREAS = [
 ];
 
 export const PROGRAM_STATS: StatItem[] = [
-  { value: '233+', label: 'Survivors served to date' },
-  { value: '120', label: 'Walk-in visits per month' },
-  { value: '28', label: 'Exits from trafficking' },
+  { value: IMPACT_METRICS.survivorsServed, label: 'Survivors served to date' },
+  { value: IMPACT_METRICS.monthlyWalkIns, label: 'Walk-in visits per month' },
+  { value: IMPACT_METRICS.exitsOrRescues, label: 'Exits from trafficking' },
   { value: '0', label: 'Judgment at our door' },
 ];
 
 export const ABOUT_STATS: StatItem[] = [
   { value: '17+', label: 'Years of continuous service' },
-  { value: '905+', label: 'Total participant visits' },
-  { value: '233+', label: 'Unduplicated survivors served' },
+  { value: IMPACT_METRICS.totalVisits, label: 'Total participant visits' },
+  { value: IMPACT_METRICS.survivorsServed, label: 'Unduplicated survivors served' },
   { value: '40+', label: 'Community partners' },
 ];
 
