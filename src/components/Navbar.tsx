@@ -63,7 +63,7 @@ export function Navbar() {
   }, [resourcesOpen, menuOpen]);
 
   const isResourcesActive =
-    pathname.startsWith('/resources') || pathname === '/gallery' || pathname === '/donate';
+    pathname.startsWith('/resources') || pathname === '/donate';
 
   return (
     <header ref={headerRef} className="sticky top-0 z-50 bg-forest-950/95 backdrop-blur border-b border-white/10">
@@ -87,14 +87,14 @@ export function Navbar() {
         </Link>
 
         {/* Desktop Navigation */}
-        <nav className="hidden lg:flex items-center gap-5 xl:gap-7">
+        <nav className="hidden lg:flex items-center gap-3.5 xl:gap-6">
           {NAV_LINKS.map((item) => {
             const isActive = pathname === item.to;
             return (
               <Link
                 key={item.to}
                 href={item.to}
-                className={`text-sm font-semibold tracking-wide transition-colors ${
+                className={`text-[13px] xl:text-sm font-semibold tracking-wide whitespace-nowrap transition-colors ${
                   isActive
                     ? 'text-olive-400'
                     : 'text-sand-100/80 hover:text-sand-50'
@@ -136,7 +136,7 @@ export function Navbar() {
               }}
               aria-expanded={resourcesOpen}
               aria-haspopup="menu"
-              className={`text-sm font-semibold tracking-wide transition-colors flex items-center gap-1 cursor-pointer ${
+              className={`text-[13px] xl:text-sm font-semibold tracking-wide whitespace-nowrap transition-colors flex items-center gap-1 cursor-pointer ${
                 isResourcesActive
                   ? 'text-olive-400'
                   : 'text-sand-100/80 hover:text-sand-50'

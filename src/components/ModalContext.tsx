@@ -708,12 +708,20 @@ function DonateModalComponent({
                 </p>
               </div>
             </div>
-            <div className="pt-2">
+            <div className="pt-2 flex flex-col sm:flex-row gap-3">
+              <a
+                href={SITE_CONTACT.amazonWishlistUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex-1 py-3 px-5 rounded-full bg-clay-500 hover:bg-clay-600 text-white font-semibold text-center text-sm transition-colors cursor-pointer shadow-sm"
+              >
+                Shop Our Amazon Wishlist ↗
+              </a>
               <a
                 href={`${SITE_CONTACT.emailHref}?subject=In-Kind%20Donation%20Inquiry`}
-                className="block w-full py-3 rounded-full bg-forest-950 hover:bg-forest-900 text-white font-semibold text-center text-sm transition-colors cursor-pointer"
+                className="flex-1 py-3 px-5 rounded-full bg-forest-950 hover:bg-forest-900 text-white font-semibold text-center text-sm transition-colors cursor-pointer"
               >
-                Email Drop-In Center to Arrange Delivery
+                Email Drop-In Center for Delivery
               </a>
             </div>
           </div>

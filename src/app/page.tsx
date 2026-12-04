@@ -408,6 +408,14 @@ export default function HomePage() {
               </button>
             ))}
           </div>
+          <div className="text-center mt-10">
+            <Link
+              href="/news"
+              className="inline-block rounded-full bg-forest-950 hover:bg-forest-900 text-white font-semibold px-7 py-3.5 transition-colors"
+            >
+              View All Newsletters &amp; Press
+            </Link>
+          </div>
         </div>
       </section>
 

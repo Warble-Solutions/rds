@@ -17,7 +17,7 @@ export function ProgramClient() {
       <PageHeader
         eyebrow="Our Program"
         title="A complete path from crisis to independence"
-        text="Every survivor's journey is different. That's why RDS offers six interconnected programs, from an open door on the street to long-term stability."
+        text="Every survivor's journey is different. That's why RDS offers seven interconnected programs, from an open door on the street to structured workshops and long-term stability."
         img="/images/dropin-center-exterior.jpg"
       />
 
@@ -45,7 +45,7 @@ export function ProgramClient() {
                     alt={prog.title}
                     fill
                     sizes="(max-width: 1024px) 100vw, 50vw"
-                    className="object-cover"
+                    className="object-cover object-[center_20%]"
                   />
                 </div>
                 {/* Floating Icon */}

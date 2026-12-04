@@ -16,7 +16,7 @@ export function ResourcesClient() {
       <PageHeader
         eyebrow="Resources & Community"
         title="Everything you need in one place"
-        text="From our leadership team and career opportunities to the latest news and community resources, find what you are looking for."
+        text="From our RDS Team and Board of Directors to official newsletters, press coverage, and community resources, find what you are looking for."
         img="/gallery/rds-proud-bird-cover.jpg"
         imgPosition="center 25%"
       />

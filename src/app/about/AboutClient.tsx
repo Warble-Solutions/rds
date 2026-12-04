@@ -130,14 +130,14 @@ export function AboutClient() {
         </div>
       </section>
 
-      {/* 5. Leadership */}
+      {/* 5. RDS Team */}
       <section className="mx-auto max-w-7xl px-5 sm:px-8 py-20">
         <div className="text-center max-w-2xl mx-auto mb-14" data-reveal="true">
           <p className="uppercase tracking-[0.2em] text-leaf-600 text-xs font-semibold mb-4">
-            Leadership
+            The Staff
           </p>
           <h2 className="font-display text-3xl sm:text-4xl text-forest-950">
-            The team behind RDS
+            RDS Team
           </h2>
           {anyTeamBio && (
             <p className="text-sm text-forest-900/70 mt-2">
@@ -145,7 +145,7 @@ export function AboutClient() {
             </p>
           )}
         </div>
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto">
+        <div className="grid sm:grid-cols-3 gap-6 max-w-4xl mx-auto">
           {TEAM_MEMBERS.map((member, idx) => {
             const hasBio = Boolean(member.bio);
             const cardContent = (

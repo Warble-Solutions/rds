@@ -114,15 +114,29 @@ export function DonateClient() {
             {WAYS_TO_GIVE.map((way) => (
               <div
                 key={way.title}
-                className="bg-white rounded-3xl p-8 shadow-sm border border-forest-950/5 hover:shadow-lg transition-all"
+                className="bg-white rounded-3xl p-8 shadow-sm border border-forest-950/5 hover:shadow-lg transition-all flex flex-col justify-between"
               >
-                <div className="h-12 w-12 rounded-2xl bg-olive-400/15 text-olive-600 flex items-center justify-center mb-5">
-                  <DynamicIcon name={way.icon} className="h-6 w-6" />
+                <div>
+                  <div className="h-12 w-12 rounded-2xl bg-olive-400/15 text-olive-600 flex items-center justify-center mb-5">
+                    <DynamicIcon name={way.icon} className="h-6 w-6" />
+                  </div>
+                  <h3 className="font-display text-xl text-forest-950 mb-3">{way.title}</h3>
+                  <p className="text-sm text-forest-900/75 leading-relaxed">
+                    {way.text}
+                  </p>
                 </div>
-                <h3 className="font-display text-xl text-forest-950 mb-3">{way.title}</h3>
-                <p className="text-sm text-forest-900/75 leading-relaxed">
-                  {way.text}
-                </p>
+                {way.title === 'Material Drives' && (
+                  <div className="mt-5 pt-4 border-t border-forest-950/10">
+                    <a
+                      href={SITE_CONTACT.amazonWishlistUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 text-xs font-bold text-leaf-600 hover:text-forest-950 transition-colors"
+                    >
+                      Shop Amazon Wishlist ↗
+                    </a>
+                  </div>
+                )}
               </div>
             ))}
           </div>

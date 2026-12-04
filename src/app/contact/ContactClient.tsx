@@ -8,6 +8,7 @@ import {
   PhoneIcon,
   ArrowRightIcon,
   InstagramIcon,
+  FacebookIcon,
 } from '@/components/Icons';
 import { FAQItem } from '@/components/FAQItem';
 import { ConfidentialContactForm } from '@/components/ConfidentialContactForm';
@@ -194,7 +195,7 @@ export function ContactClient() {
               <p className="text-xs uppercase tracking-wider font-semibold text-forest-900/70 mb-3">
                 Follow RDS on Social Media
               </p>
-              <div className="flex items-center gap-3">
+              <div className="flex flex-wrap items-center gap-3">
                 <a
                   href={SITE_CONTACT.instagramUrl}
                   target="_blank"
@@ -204,6 +205,17 @@ export function ContactClient() {
                   <InstagramIcon className="h-4 w-4" />
                   {SITE_CONTACT.instagramHandle}
                 </a>
+                {SITE_CONTACT.facebookUrl && (
+                  <a
+                    href={SITE_CONTACT.facebookUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 rounded-full bg-sand-100 hover:bg-sand-200 text-forest-950 text-xs font-semibold px-4 py-2 transition-colors"
+                  >
+                    <FacebookIcon className="h-4 w-4" />
+                    {SITE_CONTACT.facebookLabel}
+                  </a>
+                )}
               </div>
             </div>
           </div>

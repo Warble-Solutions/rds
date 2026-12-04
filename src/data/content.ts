@@ -14,6 +14,9 @@ export const SITE_CONTACT = {
   mapsUrl: 'https://www.google.com/maps/search/?api=1&query=208+N+Long+Beach+Blvd+Compton+CA+90221',
   instagramUrl: 'https://instagram.com/rdsdropin_208',
   instagramHandle: '@rdsdropin_208',
+  facebookUrl: 'https://www.facebook.com/restoration.diversion',
+  facebookLabel: 'Facebook',
+  amazonWishlistUrl: 'https://www.amazon.com/hz/wishlist/ls/G853AD7449BG?ref_=wl_share',
 } as const;
 
 export interface NavLink {
@@ -27,6 +30,7 @@ export const NAV_LINKS: NavLink[] = [
   { to: '/about', label: 'About Us' },
   { to: '/events', label: 'Events' },
   { to: '/stories', label: "Survivors' Stories" },
+  { to: '/news', label: 'News & Press' },
   { to: '/get-help', label: 'Get Help' },
   { to: '/contact', label: 'Contact Us' },
 ];
@@ -210,6 +214,20 @@ export const PROGRAMS: ProgramItem[] = [
       'Compton Human Trafficking Task Force leadership',
     ],
   },
+  {
+    title: 'RDS Workshop',
+    tag: 'Structured 4-week empowerment curriculum',
+    icon: 'scale',
+    img: '/gallery/graduation-11.jpg',
+    text: 'RDS hosts court- and non-court-ordered Survivor Diversion Workshops alongside ongoing supportive classes at our Drop-In Center. Grounded in the "Ending The Game" curriculum, our structured 4-week workshop series equips women with practical tools in personal empowerment, goal-setting, women\'s self-defense, healthy boundaries, financial literacy, parenting, anger management, wellness education, and job readiness.',
+    short: 'A structured 4-week diversion and empowerment series covering "Ending The Game," self-defense, goal-setting, and life skills.',
+    points: [
+      '4-week Diversion Workshop & "Ending The Game"',
+      "Women's self-defense & personal safety training",
+      'Goal-setting, anger management & parenting classes',
+      'Financial literacy, wellness & job-readiness sessions',
+    ],
+  },
 ];
 
 export const TIMELINE = [
@@ -306,29 +324,23 @@ export interface TeamMember {
   bio: string;
 }
 
-/** RDS staff, per the client's "Updated RDS Website Redesign" list. */
+/** RDS staff, per the client's RDS Website Update 2 list. */
 export const TEAM_MEMBERS: TeamMember[] = [
-  {
-    name: 'Pamela A. Bryant',
-    role: 'CEO & President',
-    img: '/images/team/pamela-bryant.jpg',
-    bio: '', // awaiting real bio from client
-  },
   {
     name: 'Deatra Handy, MPA',
     role: 'Executive Director',
     img: '/images/team/deatra-handy.jpg',
-    bio: '', // awaiting real bio from client
+    bio: '',
   },
   {
     name: 'Brena Robinson',
     role: 'Lead Case Manager',
     img: '/images/team/brena-robinson.jpg',
-    bio: '', // awaiting real bio from client
+    bio: '',
   },
   {
     name: 'DeAija Lewis',
-    role: 'Volunteer', // TEMP placeholder: confirm actual title with client
+    role: 'Service Specialist',
     img: '/images/team/deaija-lewis.jpg',
     bio: '',
   },
@@ -505,6 +517,14 @@ export const PAST_EVENTS: PastEvent[] = [
       'City Pride Magazine extended a special invitation to RDS participants and Executive Director Deatra Handy, MPA to attend its Awards Gala at the historic Proud Bird in Los Angeles. Guests experienced an uplifting evening of community recognition, networking, and celebration alongside civic leaders.',
   },
   {
+    title: 'RDS Diversion Program Graduation at The Secret Place',
+    date: 'April 24, 2026',
+    tag: 'Graduation',
+    img: '/gallery/graduation-2.jpg',
+    description:
+      'Restoration Diversion Services hosted its 2026 Diversion Program Graduation ceremony at The Secret Place Church in Compton, joined by Mayor Emma Sharif, families, and community leaders to celebrate graduates who completed RDS personal development, healing, and empowerment workshops.',
+  },
+  {
     title: 'RDS 2026 Open House & Serenity Room Unveiling',
     date: 'January 2026',
     tag: 'Open House',
@@ -536,20 +556,6 @@ export const EVENT_STATS: StatItem[] = [
   { value: '25+', label: 'Care packages assembled by partner circles' },
   { value: '6+', label: 'Nonprofit & civic forums addressed by RDS' },
 ];
-
-export const FEATURED_STORY = {
-  name: 'The Journey to Freedom',
-  tag: 'Restoration • Sisterhood • Independence',
-  img: '/gallery/rds-graduation-cover.jpg',
-  quote: 'Trafficking creates isolation. The RDS Sisterhood creates connection, healing, and independence.',
-  text: 'At Restoration Diversion Services, women find a pathway from crisis on the Blade to long-term stability. From emergency shelter and hot meals at our Drop-In Center to trauma-informed counseling in the Serenity Room, one-on-one Compton College enrollment guidance, and peer mentorship, our continuum of care meets women wherever they are.',
-  milestones: [
-    'Safe emergency housing & stabilization',
-    'Trauma-informed counseling & care',
-    'College enrollment & career pathways',
-    'A lifelong Sisterhood of peer support',
-  ],
-};
 
 /** Survivor stories carried over verbatim from the original RDS website (restorationdiversionservices.com/survivors-stories). */
 export interface SurvivorStory {
@@ -643,6 +649,8 @@ export const STORY_STATS: StatItem[] = [
 export interface GalleryImage {
   src: string;
   alt: string;
+  /** CSS object-position value so faces stay centered in 4:3 preview tiles. */
+  focus?: string;
 }
 
 export interface GalleryAlbum {
@@ -662,38 +670,27 @@ export const GALLERY_ALBUMS: GalleryAlbum[] = [
       {
         src: '/gallery/rds-proud-bird-cover.jpg',
         alt: 'Executive Director Deatra Handy, MPA and RDS guests in front of the historic Corsair aircraft at The Proud Bird',
+        focus: 'center 35%',
       },
       {
         src: '/gallery/proud-bird-1.jpg',
         alt: 'RDS guests smiling together at the City Pride Magazine Awards Gala',
-      },
-      {
-        src: '/gallery/proud-bird-2.jpg',
-        alt: 'RDS participants dressed in formal evening wear at The Proud Bird',
-      },
-      {
-        src: '/gallery/proud-bird-3.jpg',
-        alt: 'Celebrating confidence, sisterhood, and community recognition at the gala',
+        focus: 'center 15%',
       },
       {
         src: '/gallery/proud-bird-4.jpg',
         alt: 'RDS attendees posing in formal attire during the Awards Gala reception',
-      },
-      {
-        src: '/gallery/proud-bird-5.jpg',
-        alt: 'Executive Director Deatra Handy, MPA with RDS guests at the City Pride Magazine Awards Gala',
+        focus: 'center 8%',
       },
       {
         src: '/gallery/proud-bird-6.jpg',
         alt: 'RDS leadership and participants celebrating together at The Proud Bird in Los Angeles',
-      },
-      {
-        src: '/gallery/proud-bird-7.jpg',
-        alt: 'RDS guest outside The Proud Bird beneath the historic VMF-323 aircraft monument',
+        focus: 'center 8%',
       },
       {
         src: '/gallery/proud-bird-8.jpg',
-        alt: 'Warm smiles outside the historic Proud Bird venue before the evening program',
+        alt: 'Warm smiles outside the historic Proud Bird venue beneath the Corsair aircraft monument',
+        focus: 'center 30%',
       },
     ],
   },
@@ -706,122 +703,137 @@ export const GALLERY_ALBUMS: GalleryAlbum[] = [
       {
         src: '/gallery/graduation-1.jpg',
         alt: 'Graduates celebrating in caps and bouquets with CEO Pamela A. Bryant, Executive Director Deatra Handy, MPA, and Lead Case Manager Brena Robinson',
+        focus: 'center 25%',
       },
       {
         src: '/gallery/graduation-2.jpg',
         alt: 'RDS Diversion Program Class of 2026 standing together with flowers at The Secret Place Church',
+        focus: 'center 30%',
       },
       {
         src: '/gallery/graduation-3.jpg',
         alt: 'Smiling 2026 graduate in cap in front of the RDS Drop-In Center banner',
+        focus: 'center 10%',
       },
       {
         src: '/gallery/graduation-4.jpg',
         alt: 'RDS Diversion Program graduate portrait in cap before the ceremony',
+        focus: 'center 10%',
       },
       {
         src: '/gallery/graduation-5.jpg',
         alt: 'Joyful graduate in cap in front of the Restoration Diversion Services banner',
+        focus: 'center 8%',
       },
       {
         src: '/gallery/graduation-6.jpg',
         alt: 'Compton Mayor Emma Sharif addressing the graduating class at the microphone',
-      },
-      {
-        src: '/gallery/graduation-7.jpg',
-        alt: 'Executive Director Deatra Handy, MPA delivering congratulatory remarks at the podium',
+        focus: '42% 30%',
       },
       {
         src: '/gallery/graduation-8.jpg',
         alt: 'Community pastor offering words of encouragement at The Secret Place Church podium',
+        focus: 'center 15%',
       },
       {
         src: '/gallery/graduation-9.jpg',
         alt: 'Community supporter welcoming guests at the graduation sign-in table',
+        focus: '38% 25%',
       },
       {
         src: '/gallery/graduation-11.jpg',
         alt: 'Graduate holding her glass completion plaque alongside Case Manager Alexis Lawrence',
+        focus: 'center 20%',
       },
       {
         src: '/gallery/graduation-12.jpg',
         alt: 'Executive Director Deatra Handy, MPA honoring the resilience of the graduating class',
+        focus: '45% 20%',
       },
       {
         src: '/gallery/graduation-13.jpg',
         alt: 'Graduate proudly displaying her RDS Diversion Workshop plaque with Case Manager Alexis Lawrence',
+        focus: 'center 12%',
       },
       {
         src: '/gallery/graduation-14.jpg',
         alt: 'Graduate smiling and celebrating her milestone with ceremony guests',
+        focus: 'center 12%',
       },
       {
         src: '/gallery/graduation-15.jpg',
         alt: 'Lead Case Manager Brena Robinson embracing a 2026 Diversion Program graduate',
+        focus: 'center 20%',
       },
       {
         src: '/gallery/graduation-16.jpg',
         alt: 'Two graduates sharing laughter and celebration in the sanctuary',
+        focus: 'center 28%',
       },
       {
         src: '/gallery/graduation-17.jpg',
         alt: 'Graduate celebrating in front of the RDS banner alongside Case Manager Alexis Lawrence',
+        focus: 'center 5%',
       },
       {
         src: '/gallery/graduation-18.jpg',
         alt: 'Graduating class standing at the podium as a graduate shares her testimony',
+        focus: '55% 25%',
       },
       {
         src: '/gallery/graduation-19.jpg',
         alt: 'Graduates embracing in a group hug on stage after sharing their stories',
+        focus: 'center 35%',
       },
       {
         src: '/gallery/graduation-20.jpg',
         alt: 'Graduate speaking at the microphone surrounded by peers in caps',
+        focus: '45% 25%',
       },
       {
         src: '/gallery/graduation-21.jpg',
         alt: 'Classmates applauding and encouraging one another at the podium',
+        focus: 'center 28%',
       },
       {
         src: '/gallery/graduation-22.jpg',
         alt: 'Guest speaker offering a blessing and encouragement at The Secret Place Church',
-      },
-      {
-        src: '/gallery/graduation-23.jpg',
-        alt: 'Community leader addressing graduates and families from the stage',
+        focus: '42% 25%',
       },
       {
         src: '/gallery/graduation-24.jpg',
         alt: 'Classmates comforting and supporting one another during an emotional moment',
-      },
-      {
-        src: '/gallery/graduation-25.jpg',
-        alt: 'Sisterhood in action as graduates hold hands and encourage a peer',
+        focus: 'center 20%',
       },
       {
         src: '/gallery/graduation-26.jpg',
         alt: 'Lead Case Manager Brena Robinson speaking to graduates and families at the ceremony',
+        focus: 'center 22%',
       },
       {
         src: '/gallery/graduation-27.jpg',
         alt: 'Case Manager Alexis Lawrence celebrating with a graduate holding her completion award',
+        focus: '55% 18%',
       },
       {
         src: '/gallery/graduation-28.jpg',
         alt: 'Graduate smiling alongside Case Manager Alexis Lawrence after plaque presentation',
+        focus: 'center 20%',
       },
       {
         src: '/gallery/graduation-29.jpg',
         alt: 'Warm embrace between Case Manager Alexis Lawrence and a 2026 graduate',
+        focus: 'center 22%',
       },
       {
         src: '/gallery/graduation-30.jpg',
         alt: 'Graduate standing proudly beside the Restoration Diversion Services Drop-In Center banner',
+        focus: 'center 18%',
       },
       {
         src: '/gallery/graduation-31.jpg',
         alt: 'Graduates seated together holding their certificates and program reflections',
+        focus: 'center 25%',
       },
     ],
   },
@@ -831,51 +843,41 @@ export const GALLERY_ALBUMS: GalleryAlbum[] = [
     description:
       'The Compton Human Trafficking Task Force convened at the Douglas F. Dollarhide Community Center, bringing together survivors, city officials, community organizations, service providers, law enforcement, and advocates committed to preventing human trafficking and supporting survivors. Sponsored by RDS.',
     images: [
-      { src: '/gallery/RDSMeeting.jpg', alt: 'CHTTF Meeting: Speaker addressing attendees from the City of Compton podium' },
-      { src: '/gallery/RDSMeeting2.jpg', alt: 'CHTTF Meeting: Survivor advocate speaking at the podium' },
-      { src: '/gallery/RDSMeeting3.jpg', alt: 'CHTTF Meeting: Full task force session in the community hall' },
-      { src: '/gallery/RDSMeeting5.jpg', alt: 'CHTTF Meeting: Collaboration session among regional partners' },
-      { src: '/gallery/RDSMeeting6.jpg', alt: 'CHTTF Meeting: Community engagement and table dialogue' },
-      { src: '/gallery/RDSMeeting7.jpg', alt: 'CHTTF Meeting: RDS CEO Pamela A. Bryant speaking with community partners' },
-      { src: '/gallery/RDSMeeting8.jpg', alt: 'CHTTF Meeting: Attendee discussion and resource exchange' },
-      { src: '/gallery/RDSMeeting9.jpg', alt: 'CHTTF Meeting: Compton City Council leadership addressing attendees' },
-      { src: '/gallery/RDSMeeting10.jpg', alt: 'CHTTF Meeting: Resource sharing across service agencies' },
-      { src: '/gallery/RDSMeeting11.jpg', alt: 'CHTTF Meeting: Community partner and municipal leaders in dialogue' },
-      { src: '/gallery/RDSMeeting12.jpg', alt: 'CHTTF Meeting: Regional partners listening to presentations' },
-      { src: '/gallery/RDSMeeting13.jpg', alt: 'CHTTF Meeting: Centering lived experience and survivor voices' },
-      { src: '/gallery/RDSMeeting14.jpg', alt: 'CHTTF Meeting: Advocacy and trauma-informed response session' },
-      { src: '/gallery/RDSMeeting15.jpg', alt: 'CHTTF Meeting: Network building among South Bay and Compton providers' },
-      { src: '/gallery/RDSMeeting16.jpg', alt: 'CHTTF Meeting: Community partner sharing frontline insights at the mic' },
-      { src: '/gallery/RDSMeeting17.jpg', alt: 'CHTTF Meeting: Participant engagement during open forum' },
-      { src: '/gallery/RDSMeeting18.jpg', alt: 'CHTTF Meeting: Service providers coordinating referral pathways' },
-      { src: '/gallery/RDSMeeting19.jpg', alt: 'CHTTF Meeting: Community support and neighborhood representation' },
-      { src: '/gallery/RDSMeeting20.jpg', alt: 'CHTTF Meeting: Partner organization presentations' },
-      { src: '/gallery/RDSMeeting21.jpg', alt: 'CHTTF Meeting: Team collaboration around survivor stabilization' },
-      { src: '/gallery/RDSMeeting22.jpg', alt: 'CHTTF Meeting: Resource coordination across agencies' },
-      { src: '/gallery/RDSMeeting23.jpg', alt: 'CHTTF Meeting: City Pride Magazine representative speaking to task force attendees' },
-      { src: '/gallery/RDSMeeting24.jpg', alt: 'CHTTF Meeting: Compton College Police partner addressing collaborative safety' },
-      { src: '/gallery/RDSMeeting25.jpg', alt: 'CHTTF Meeting: Awareness building and community education' },
-      { src: '/gallery/RDSMeeting26.jpg', alt: 'CHTTF Meeting: Law enforcement liaison discussing survivor-centered response' },
-      { src: '/gallery/RDSMeeting27.jpg', alt: 'CHTTF Meeting: Civic advocate speaking during the partner roundtable' },
-      { src: '/gallery/RDSMeeting28.jpg', alt: 'CHTTF Meeting: Partner networking and cross-sector alignment' },
-      { src: '/gallery/RDSMeeting29.jpg', alt: 'CHTTF Meeting: Street outreach and crisis response discussion' },
-      { src: '/gallery/RDSMeeting30.jpg', alt: 'CHTTF Meeting: Community partner addressing prevention strategies' },
-      { src: '/gallery/RDSMeeting32.jpg', alt: 'CHTTF Meeting: Highlighting survivor empowerment pathways' },
-      { src: '/gallery/RDSMeeting33.jpg', alt: 'CHTTF Meeting: Faith community partners in attendance' },
-      { src: '/gallery/RDSMeeting34.jpg', alt: 'CHTTF Meeting: Community advocates sharing insights during open dialogue' },
-      { src: '/gallery/RDSMeeting35.jpg', alt: 'CHTTF Meeting: Mental health and trauma recovery advocacy' },
-      { src: '/gallery/RDSMeeting36.jpg', alt: 'CHTTF Meeting: Education and workforce partners' },
-      { src: '/gallery/RDSMeeting37.jpg', alt: 'CHTTF Meeting: Career pathways and economic empowerment discussion' },
-      { src: '/gallery/RDSMeeting38.jpg', alt: 'CHTTF Meeting: Regional advocate sharing housing and support resources' },
-      { src: '/gallery/RDSMeeting39.jpg', alt: 'CHTTF Meeting: Safety planning and crisis navigation dialogue' },
-      { src: '/gallery/RDSMeeting40.jpg', alt: 'CHTTF Meeting: Community leaders uniting for Compton families' },
-      { src: '/gallery/RDSMeeting41.jpg', alt: 'CHTTF Meeting: Shared vision for prevention and restoration' },
-      { src: '/gallery/RDSMeeting42.jpg', alt: 'CHTTF Meeting: Speaker delivering closing reflections from the podium' },
-      { src: '/gallery/RDSMeeting43.jpg', alt: 'CHTTF Meeting: Presenter emphasizing that together we complete the picture' },
-      { src: '/gallery/RDSMeeting44.jpg', alt: 'CHTTF Meeting: Anti-trafficking partner speaking at the Compton podium' },
-      { src: '/gallery/RDSMeeting45.jpg', alt: 'CHTTF Meeting: United community coalition' },
-      { src: '/gallery/RDSMeeting46.jpg', alt: 'CHTTF Meeting: Every partner holds an essential piece' },
-      { src: '/gallery/RDSMeeting47.jpg', alt: 'CHTTF Meeting: Building lasting connections after the session' },
+      { src: '/gallery/RDSMeeting.jpg', alt: 'CHTTF Meeting: Speaker addressing attendees from the City of Compton podium', focus: 'center 12%' },
+      { src: '/gallery/RDSMeeting2.jpg', alt: 'CHTTF Meeting: Survivor advocate speaking at the podium', focus: 'center 18%' },
+      { src: '/gallery/RDSMeeting3.jpg', alt: 'CHTTF Meeting: Full task force session in the community hall', focus: 'center 35%' },
+      { src: '/gallery/RDSMeeting5.jpg', alt: 'CHTTF Meeting: RDS Board President Pamela A. Bryant welcoming attendees from the podium', focus: 'center 20%' },
+      { src: '/gallery/RDSMeeting6.jpg', alt: 'CHTTF Meeting: Community engagement and table dialogue', focus: 'center 14%' },
+      { src: '/gallery/RDSMeeting7.jpg', alt: 'CHTTF Meeting: RDS Board President Pamela A. Bryant speaking with community partners', focus: 'center 18%' },
+      { src: '/gallery/RDSMeeting8.jpg', alt: 'CHTTF Meeting: Attendee discussion and resource exchange', focus: '42% 20%' },
+      { src: '/gallery/RDSMeeting9.jpg', alt: 'CHTTF Meeting: Compton City Council leadership addressing attendees', focus: 'center 15%' },
+      { src: '/gallery/RDSMeeting10.jpg', alt: 'CHTTF Meeting: Resource sharing across service agencies', focus: 'center 15%' },
+      { src: '/gallery/RDSMeeting11.jpg', alt: 'CHTTF Meeting: Community partner and municipal leaders in dialogue', focus: 'center 18%' },
+      { src: '/gallery/RDSMeeting12.jpg', alt: 'CHTTF Meeting: Regional partners listening to presentations', focus: 'center 25%' },
+      { src: '/gallery/RDSMeeting13.jpg', alt: 'CHTTF Meeting: Centering lived experience and survivor voices', focus: 'center 8%' },
+      { src: '/gallery/RDSMeeting14.jpg', alt: 'CHTTF Meeting: Advocacy and trauma-informed response session', focus: 'center 18%' },
+      { src: '/gallery/RDSMeeting16.jpg', alt: 'CHTTF Meeting: Community partner sharing frontline insights at the mic', focus: 'center 15%' },
+      { src: '/gallery/RDSMeeting18.jpg', alt: 'CHTTF Meeting: Service providers coordinating referral pathways', focus: 'center 15%' },
+      { src: '/gallery/RDSMeeting23.jpg', alt: 'CHTTF Meeting: City Pride Magazine representative speaking to task force attendees', focus: 'center 24%' },
+      { src: '/gallery/RDSMeeting24.jpg', alt: 'CHTTF Meeting: Compton College Police partner addressing collaborative safety', focus: 'center 10%' },
+      { src: '/gallery/RDSMeeting25.jpg', alt: 'CHTTF Meeting: Law enforcement partner discussing survivor-centered response', focus: 'center 18%' },
+      { src: '/gallery/RDSMeeting27.jpg', alt: 'CHTTF Meeting: Civic advocate speaking during the partner roundtable', focus: 'center 12%' },
+      { src: '/gallery/RDSMeeting28.jpg', alt: 'CHTTF Meeting: Partner networking and cross-sector alignment', focus: 'center 20%' },
+      { src: '/gallery/RDSMeeting29.jpg', alt: 'CHTTF Meeting: Street outreach and crisis response discussion', focus: 'center 25%' },
+      { src: '/gallery/RDSMeeting30.jpg', alt: 'CHTTF Meeting: Community partner addressing prevention strategies', focus: 'center 24%' },
+      { src: '/gallery/RDSMeeting32.jpg', alt: 'CHTTF Meeting: Lead Case Manager Brena Robinson highlighting survivor empowerment pathways', focus: 'center 8%' },
+      { src: '/gallery/RDSMeeting33.jpg', alt: 'CHTTF Meeting: Faith and community partners in attendance', focus: '48% 25%' },
+      { src: '/gallery/RDSMeeting35.jpg', alt: 'CHTTF Meeting: Mental health and trauma recovery advocacy', focus: 'center 18%' },
+      { src: '/gallery/RDSMeeting36.jpg', alt: 'CHTTF Meeting: Education and workforce partners', focus: 'center 8%' },
+      { src: '/gallery/RDSMeeting37.jpg', alt: 'CHTTF Meeting: Career pathways and economic empowerment discussion', focus: 'center 25%' },
+      { src: '/gallery/RDSMeeting38.jpg', alt: 'CHTTF Meeting: Regional advocate sharing housing and support resources', focus: 'center 8%' },
+      { src: '/gallery/RDSMeeting40.jpg', alt: 'CHTTF Meeting: Community leaders uniting for Compton families', focus: 'center 10%' },
+      { src: '/gallery/RDSMeeting41.jpg', alt: 'CHTTF Meeting: Shared vision for prevention and restoration', focus: 'center 18%' },
+      { src: '/gallery/RDSMeeting43.jpg', alt: 'CHTTF Meeting: Presenter emphasizing that together we complete the picture', focus: 'center 18%' },
+      { src: '/gallery/RDSMeeting44.jpg', alt: 'CHTTF Meeting: Anti-trafficking partner speaking at the Compton podium', focus: 'center 8%' },
+      { src: '/gallery/RDSMeeting45.jpg', alt: 'CHTTF Meeting: United community coalition', focus: 'center 14%' },
+      { src: '/gallery/RDSMeeting46.jpg', alt: 'CHTTF Meeting: Every partner holds an essential piece', focus: 'center 15%' },
+      { src: '/gallery/RDSMeeting47.jpg', alt: 'CHTTF Meeting: Building lasting connections after the session', focus: 'center 8%' },
     ],
   },
 ];
@@ -1023,49 +1025,64 @@ export interface ArticleItem {
 
 export const NEWS_ARTICLES: ArticleItem[] = [
   {
-    title: 'City Pride Magazine Invites RDS Ladies to Awards Gala at The Proud Bird',
-    tag: 'Awards Gala',
-    date: 'August 8, 2026',
-    img: '/gallery/rds-proud-bird-cover.jpg',
-    href: 'https://citypridemagazine.pixieset.com/rdsproudbird/',
-    source: 'City Pride Magazine',
+    title: 'More Than a Makeover: A Reflection of the Woman Within',
+    tag: 'Press Feature',
+    date: 'August 6, 2026',
+    img: '/gallery/proud-bird-6.jpg',
+    href: 'https://citypridemagazine.com/more-than-a-makeover-a-reflection-of-the-woman-within/',
+    source: 'City Pride Magazine · By Brena Robinson Rowe',
     featured: true,
     summary:
-      'City Pride Magazine extended a special invitation to the RDS ladies to attend its Awards Gala on Saturday, August 8, 2026, held at the historic Proud Bird restaurant in Los Angeles, offering an uplifting evening centered on recognition, achievement, and community celebration.',
+      'Written by Brena Robinson Rowe for City Pride Magazine, this portrait feature highlights how restorative self-care and stepping in front of the camera help women at RDS reclaim confidence, rediscover identity, and see their own strength.',
     content: [
-      'City Pride Magazine extended a special invitation to the RDS ladies and Executive Director Deatra Handy, MPA to attend its Awards Gala on Saturday, August 8, 2026, held at the historic Proud Bird restaurant in Los Angeles.',
-      'The evening provided participants with a meaningful opportunity to experience an elegant awards celebration while gaining behind-the-scenes exposure to the preparation, coordination, and hospitality of a major community event.',
-      'Hosted at The Proud Bird, a Los Angeles landmark celebrated for its aviation heritage, the gala enabled the RDS ladies to connect with civic leaders, celebrate community achievements, and experience the power of affirming sisterhood beyond the Drop-In Center walls.',
+      'Written by Brena Robinson Rowe for City Pride Magazine, this feature shares how an empowering portrait photoshoot for the women of Restoration Diversion Services became a celebration of self-worth, healing, and second chances.',
+      'For women rebuilding their lives after exploitation along the Blade, caring for oneself and meeting one\'s reflection with compassion sends a clear message: "I matter."',
+      'Surrounded by case managers, volunteers, and peers in the RDS Sisterhood, participants step forward seeing who they are becoming: resilient, capable, and deserving of every opportunity ahead.',
     ],
   },
   {
-    title: 'RDS Diversion Graduation 2026: Celebrating Resilience and New Beginnings',
+    title: 'Restoration Diversion Services Presents Compton’s Human Trafficking Task Force Community Meeting',
+    tag: 'Task Force',
+    date: 'July 31, 2026',
+    img: '/gallery/RDSMeeting5.jpg',
+    href: 'https://citypridemagazine.com/restoration-diversion-services-presents-comptons-human-trafficking-task-force-community-meeting/',
+    source: 'City Pride Magazine · By Melanie Sambrano',
+    summary:
+      'City Pride Magazine covers the RDS-sponsored Compton Human Trafficking Task Force community meeting at the Dollarhide Community Center, uniting more than 30 civic, faith, law enforcement, and survivor advocates.',
+    content: [
+      'Reported by Melanie Sambrano with photos by Jakori Rodgers for City Pride Magazine, this article highlights the RDS-sponsored Compton Human Trafficking Task Force convening in Room 101 of the Douglas F. Dollarhide Community Center.',
+      'Executive Director Deatra Handy, MPA opened the session centering the young women served on Long Beach Boulevard, followed by remarks from Board President Pamela A. Bryant and Lead Case Manager Brena Robinson on safe housing, vital documents, and wraparound care.',
+      'Over 30 representatives from municipal offices, schools, faith ministries, law enforcement, and community organizations collaborated to strengthen trauma-informed intervention across Compton.',
+    ],
+  },
+  {
+    title: 'RDS Diversion Graduation: Honoring Resilience, Growth, and New Beginnings',
     tag: 'Graduation',
-    date: 'April 24, 2026',
+    date: 'April 27, 2026',
     img: '/gallery/graduation-1.jpg',
     href: 'https://citypridemagazine.com/rds-diversion-graduation/',
-    source: 'City Pride Magazine',
+    source: 'City Pride Magazine · By Brena Robinson',
     summary:
-      'On Friday, April 24, 2026, Restoration Diversion Services hosted its Diversion Program Graduation ceremony at The Secret Place Church in Compton, joined by Mayor Emma Sharif, community leaders, and loved ones to honor graduates with plaques and heartfelt testimonies.',
+      'City Pride Magazine celebrates RDS’s April 24, 2026 Diversion Program Graduation at The Secret Place Church in Compton, joined by Mayor Emma Sharif, families, and community leaders to honor graduates.',
     content: [
       'On Friday, April 24, 2026, Restoration Diversion Services hosted its Diversion Program Graduation ceremony at The Secret Place Church in Compton, celebrating women who completed RDS workshops focused on personal development, healing, accountability, and redirection.',
-      'Joined by Compton Mayor Emma Sharif, CEO Pamela A. Bryant, Executive Director Deatra Handy, MPA, Lead Case Manager Brena Robinson, Case Manager Alexis Lawrence, faith leaders, and family members, each graduate was presented with a commemorative glass plaque.',
+      'Joined by Compton Mayor Emma Sharif, Board President Pamela A. Bryant, Executive Director Deatra Handy, MPA, Lead Case Manager Brena Robinson, faith leaders, and family members, each graduate was presented with a commemorative glass plaque.',
       'Graduates courageously stepped to the microphone to share personal reflections on resilience, sisterhood, and their next chapters in education, employment, and independent living.',
     ],
   },
   {
-    title: 'More Than a Makeover: A Reflection of the Woman Within',
+    title: 'Compton Relaunches Human Trafficking Task Force to Protect Survivors and Provide Trauma Informed Care',
     tag: 'Press Feature',
-    date: 'May 15, 2026',
-    img: '/gallery/proud-bird-5.jpg',
-    href: 'https://citypridemagazine.com/more-than-a-makeover-a-reflection-of-the-woman-within/',
-    source: 'City Pride Magazine',
+    date: 'November 4, 2025',
+    img: '/gallery/RDSMeeting3.jpg',
+    href: 'https://citypridemagazine.com/compton-relaunches-human-trafficking-task-force-to-protect-survivors-and-provide-trauma-informed-care/',
+    source: 'City Pride Magazine · By Marion Apio',
     summary:
-      'City Pride Magazine spotlights RDS Beauty Day and the restorative power of dignity and self-care at 208 N. Long Beach Blvd, where affirming the whole woman helps survivors reclaim confidence and identity.',
+      'Marion Apio reports for City Pride Magazine on the official October 29, 2025 relaunch of the Compton Human Trafficking Task Force chaired by RDS Executive Director Deatra Handy, MPA.',
     content: [
-      'Featured in City Pride Magazine alongside RDS Beauty Day on May 15, 2026 at the Drop-In Center (208 N. Long Beach Blvd), this story highlights how restorative self-care nurtures healing from the inside out.',
-      'For women exiting exploitation along the Blade, trauma often erodes a sense of personal worth and safety. At RDS, warm hospitality, styling, wellness care, and fresh attire are never superficial gestures; they are reminders that every woman is worthy of dignity and respect.',
-      'Surrounded by case managers, volunteers, and peers in the RDS Sisterhood, participants leave seeing a reflection of their own strength, resilience, and future possibilities.',
+      'Covered by Marion Apio for City Pride Magazine, Compton city leaders and community partners gathered on October 29, 2025 at the Douglas F. Dollarhide Community Center to relaunch the Compton Human Trafficking Task Force.',
+      'Chaired by RDS Executive Director Deatra Handy, MPA and co-sponsored by Mayor Emma Sharif and Compton City Council members, the coalition unites law enforcement, service providers, faith-based organizations, schools, and survivor leaders.',
+      'Anchored by survivor testimonies and Ken Henry\'s keynote on effective collaboration, the task force advances prevention, protection, and trauma-informed restoration across the region.',
     ],
   },
   {
@@ -1080,20 +1097,6 @@ export const NEWS_ARTICLES: ArticleItem[] = [
       'In January 2026, Restoration Diversion Services hosted an Open House at its Drop-In Center at 208 N. Long Beach Blvd in Compton, welcoming community organizations, prospective volunteers, law enforcement representatives, and neighbors to see its frontline mission firsthand.',
       'During the Open House, RDS celebrated the completion of its Serenity Room, a peaceful, dedicated counseling and relaxation sanctuary inside the Drop-In Center designed to support survivors\' emotional wellness and trauma recovery.',
       'RDS extends deep gratitude to the Manhattan Beach Rotary Club and Learning Facilitator Kathleen Terry for transforming a former storage space into the Serenity Room and providing an outdoor storage shed organized with the help of the Neptunians of Manhattan Beach.',
-    ],
-  },
-  {
-    title: 'Compton Human Trafficking Task Force Relaunches at Dollarhide Community Center',
-    tag: 'Task Force',
-    date: 'October 29, 2025',
-    img: '/gallery/RDSMeeting3.jpg',
-    source: 'RDS Newsletter · Issue 2',
-    summary:
-      'Sponsored by RDS and chaired by Deatra Handy, MPA, the Compton Human Trafficking Task Force relaunched at the Douglas F. Dollarhide Community Center, uniting Compton city officials, law enforcement, service providers, and survivor voices.',
-    content: [
-      'On October 29, 2025, Restoration Diversion Services sponsored the official relaunch of the Compton Human Trafficking Task Force (CHTTF) at the Douglas F. Dollarhide Community Center (301 N. Tamarind Ave, Compton, CA 90220), followed by ongoing quarterly convenings in 2026.',
-      'Chaired by RDS Executive Director Deatra Handy, MPA and co-sponsored by Compton Mayor Emma Sharif and Councilmembers Deidre Duhart, Andre Spicer, Jonathan Bowers, and Lillie P. Darden, the convening featured a keynote presentation by Ken Henry on "9 Steps to Highly Effective Collaboration."',
-      'Powerful survivor testimonies anchored the gathering, reinforcing resilience, hope, and a shared municipal and community commitment to ending human trafficking across Compton and South Los Angeles.',
     ],
   },
   {
@@ -1155,110 +1158,32 @@ export const NEWS_ARTICLES: ArticleItem[] = [
 ];
 
 /* ─────────────────────────────────────────────────────────────
-   Careers Data
-───────────────────────────────────────────────────────────── */
-
-export interface CareerOpening {
-  title: string;
-  type: string;
-  location: string;
-  description: string;
-  qualifications: string[];
-}
-
-export const CAREER_OPENINGS: CareerOpening[] = [
-  {
-    title: 'Case Manager',
-    type: 'Full-Time',
-    location: 'Drop-In Center, Compton, CA',
-    description: 'Provide individualized case management, safety planning, housing navigation, and resource coordination for survivors of human trafficking.',
-    qualifications: [
-      "Bachelor's degree in Social Work, Psychology, or related field",
-      'Experience with trauma-informed care and crisis intervention',
-      'Bilingual (English/Spanish) preferred',
-      "Valid CA driver's license",
-    ],
-  },
-  {
-    title: 'Street Outreach Coordinator',
-    type: 'Full-Time',
-    location: 'Compton / South LA',
-    description: 'Lead outreach efforts in high-risk areas along the Blade, building trust with individuals experiencing exploitation and connecting them to services.',
-    qualifications: [
-      'Passion for community-based work and anti-trafficking advocacy',
-      'Ability to work flexible hours, including evenings',
-      'Strong interpersonal and de-escalation skills',
-      'Lived experience valued and welcomed',
-    ],
-  },
-  {
-    title: 'Volunteer & Events Coordinator',
-    type: 'Part-Time',
-    location: 'Drop-In Center, Compton, CA',
-    description: 'Recruit, train, and manage volunteers. Plan and coordinate community events, resource drives, and partnership activities.',
-    qualifications: [
-      'Event planning or volunteer coordination experience',
-      'Strong organizational and communication skills',
-      'Comfortable working with diverse populations',
-      'Proficiency in Google Workspace and social media',
-    ],
-  },
-  {
-    title: 'Mental Health Counselor (Serenity Room)',
-    type: 'Contract / Part-Time',
-    location: 'Drop-In Center, Compton, CA',
-    description: 'Provide onsite trauma-informed mental health counseling in the Serenity Room for survivors at various stages of their journey.',
-    qualifications: [
-      'Licensed MFT, LCSW, or LPCC in the State of California',
-      'Experience with trauma, PTSD, and complex trauma populations',
-      'Cultural humility and trauma-informed practice commitment',
-      'Availability for minimum 10 hours per week onsite',
-    ],
-  },
-];
-
-export const INTERNSHIP_INFO = {
-  title: 'Internships & Fellowships',
-  description:
-    'RDS partners with universities, community colleges, and civic organizations to offer meaningful field placement experiences. Interns contribute to real programs, from case management support to outreach, while building professional skills in a trauma-informed environment.',
-  areas: [
-    'Social Work Field Placement (BSW / MSW)',
-    'Public Health & Community Wellness',
-    'Communications & Nonprofit Marketing',
-    'Criminal Justice & Victim Advocacy',
-  ],
-};
-
-/* ─────────────────────────────────────────────────────────────
    Resources Hub Data
 ───────────────────────────────────────────────────────────── */
 
 export const RESOURCE_LINKS = [
   {
-    title: 'Our Team & Leadership',
+    title: 'RDS Team & Governance',
     href: '/resources/team',
     icon: 'users',
-    text: 'Meet the dedicated staff behind every RDS program, from our CEO and Executive Director to the advocates on the frontline.',
+    text: 'Meet the dedicated RDS staff and Board of Directors standing with survivors on the frontline in Compton.',
   },
   {
-    title: 'News & Press',
-    href: '/resources/news',
+    title: 'Newsletter & Press',
+    href: '/news',
     icon: 'book',
-    text: 'Read the latest coverage, official RDS newsletters, task force reports, and media features about our work.',
+    text: 'Read official RDS Newsletters, City Pride Magazine press features, task force coverage, and community updates.',
   },
   {
-    title: 'Careers & Opportunities',
-    href: '/resources/careers',
-    icon: 'briefcase',
-    text: 'Join the RDS team. Explore open positions, internships, and fellowship opportunities making a real difference.',
+    title: 'Events & Photo Gallery',
+    href: '/events#gallery',
+    icon: 'compass',
+    text: 'Explore upcoming gatherings, task force meetings, graduation milestones, and our community photo gallery.',
   },
 ];
 
 export const RESOURCE_NAV_ITEMS: NavLink[] = [
   { label: 'All Resources', to: '/resources' },
   { label: 'Our Team', to: '/resources/team' },
-  { label: 'News & Press', to: '/resources/news' },
-  { label: 'Careers', to: '/resources/careers' },
-  { label: 'Gallery', to: '/gallery' },
   { label: 'Donate', to: '/donate' },
 ];

@@ -3,9 +3,9 @@ import type { Metadata } from 'next';
 import { NewsClient } from './NewsClient';
 
 export const metadata: Metadata = {
-  title: 'News & Press | Restoration Diversion Services',
+  title: 'Newsletter & Press | Restoration Diversion Services',
   description:
-    'Read the latest news, press coverage, community updates, and task force reports about RDS and anti-trafficking work in Compton, CA.',
+    'Read official Restoration Diversion Services newsletters, City Pride Magazine press features, task force coverage, and community updates in Compton, CA.',
 };
 
 export default function NewsPage() {

@@ -3,7 +3,7 @@
 import React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { PinIcon, MailIcon, PhoneIcon, InstagramIcon } from './Icons';
+import { PinIcon, MailIcon, PhoneIcon, InstagramIcon, FacebookIcon } from './Icons';
 import { NAV_LINKS, RESOURCE_NAV_ITEMS, SITE_CONTACT } from '@/data/content';
 import { useModal } from '@/components/ModalContext';
 import { NewsletterForm } from './NewsletterForm';
@@ -44,7 +44,7 @@ export function Footer() {
           <p className="text-sm text-sand-100/75 leading-relaxed mb-5">
             {SITE_CONTACT.orgName} has been helping survivors of human trafficking in Compton, CA find safety, support, and a new beginning since 2009.
           </p>
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center gap-3">
             <a
               href={SITE_CONTACT.instagramUrl}
               target="_blank"
@@ -55,6 +55,18 @@ export function Footer() {
               <InstagramIcon className="h-4 w-4 text-olive-400" />
               <span>{SITE_CONTACT.instagramHandle}</span>
             </a>
+            {SITE_CONTACT.facebookUrl && (
+              <a
+                href={SITE_CONTACT.facebookUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Follow RDS on Facebook"
+                className="inline-flex items-center gap-2 rounded-full bg-white/10 hover:bg-white/20 px-4 py-2 text-xs font-semibold text-sand-50 transition-colors"
+              >
+                <FacebookIcon className="h-4 w-4 text-olive-400" />
+                <span>{SITE_CONTACT.facebookLabel}</span>
+              </a>
+            )}
           </div>
         </div>
 

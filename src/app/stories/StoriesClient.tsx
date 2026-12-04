@@ -6,13 +6,12 @@ import { PageHeader } from '@/components/PageHeader';
 import { StatsBar } from '@/components/StatsBar';
 import {
   STORY_STATS,
-  FEATURED_STORY,
   SURVIVOR_STORIES,
   BEHIND_STORY_STEPS,
   SITE_CONTACT,
   type SurvivorStory,
 } from '@/data/content';
-import { DynamicIcon, ArrowRightIcon, CheckIcon, QuoteIcon } from '@/components/Icons';
+import { DynamicIcon, ArrowRightIcon } from '@/components/Icons';
 import { useModal } from '@/components/ModalContext';
 
 function StoryCard({ story }: { story: SurvivorStory }) {
@@ -25,9 +24,6 @@ function StoryCard({ story }: { story: SurvivorStory }) {
       className="bg-white rounded-3xl p-8 sm:p-10 shadow-sm border border-forest-950/10"
       data-reveal="true"
     >
-      <p className="uppercase tracking-[0.15em] text-leaf-600 text-xs font-semibold mb-3">
-        {story.id}
-      </p>
       <h3 className="font-display text-2xl sm:text-3xl text-forest-950 leading-snug italic mb-6">
         &ldquo;{story.quote}&rdquo;
       </h3>
@@ -68,70 +64,7 @@ export function StoriesClient() {
       {/* 2. Stats Bar */}
       <StatsBar stats={STORY_STATS} />
 
-      {/* 3. Featured Story */}
-      <section className="mx-auto max-w-7xl px-5 sm:px-8 py-20">
-        <p
-          className="uppercase tracking-[0.15em] text-leaf-600 text-xs font-semibold mb-6"
-          data-reveal="true"
-        >
-          Featured Story
-        </p>
-        <div
-          className="grid lg:grid-cols-2 gap-12 items-stretch"
-          data-reveal="true"
-        >
-          <div className="relative rounded-3xl overflow-hidden shadow-xl aspect-[16/10] lg:aspect-auto lg:min-h-80">
-            <Image
-              src={FEATURED_STORY.img}
-              alt={FEATURED_STORY.name}
-              fill
-              sizes="(max-width: 1024px) 100vw, 50vw"
-              className="object-cover object-[center_25%]"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-forest-950/80 to-transparent" />
-            <div className="absolute bottom-0 p-8">
-              <p className="text-olive-400 text-xs font-semibold uppercase tracking-wider mb-1">
-                {FEATURED_STORY.tag}
-              </p>
-              <h2 className="font-display text-3xl text-white">
-                {FEATURED_STORY.name}
-              </h2>
-            </div>
-          </div>
-
-          <div className="flex flex-col justify-center">
-            <QuoteIcon className="h-9 w-9 text-leaf-600 mb-4" />
-            <p className="font-display text-2xl sm:text-3xl text-forest-950 leading-snug italic mb-6">
-              &ldquo;{FEATURED_STORY.quote}&rdquo;
-            </p>
-            <p className="text-forest-900/80 leading-relaxed mb-7">
-              {FEATURED_STORY.text}
-            </p>
-            <div className="grid grid-cols-2 gap-3 mb-6">
-              {FEATURED_STORY.milestones.map((milestone) => (
-                <div
-                  key={milestone}
-                  className="flex items-center gap-2.5 text-sm text-forest-950/85"
-                >
-                  <CheckIcon className="h-5 w-5 flex-shrink-0 text-leaf-600" />
-                  {milestone}
-                </div>
-              ))}
-            </div>
-            <div>
-              <button
-                type="button"
-                onClick={() => openContactModal('Survivor Supportive Services')}
-                className="text-sm font-semibold text-leaf-600 hover:text-forest-950 inline-flex items-center gap-1 cursor-pointer"
-              >
-                Connect With an Advocate <ArrowRightIcon className="h-4 w-4" />
-              </button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 4. Survivors' Stories (carried over from the original RDS website) */}
+      {/* 3. Survivors' Stories (carried over from the original RDS website) */}
       <section id="survivor-stories" className="bg-sand-100 py-20">
         <div className="mx-auto max-w-5xl px-5 sm:px-8">
           <div className="text-center max-w-2xl mx-auto mb-12" data-reveal="true">
